@@ -229,6 +229,13 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <p class="hint" id="flow-close" style="margin-top:12px;font-size:13.5px"></p>
 </section>
 
+<section class="block" id="checklist">
+  <span class="eyebrow">Your checklist</span>
+  <h2>What we need, and when</h2>
+  <p class="lead">Dates count back from your arrival. Your signed agreement always controls the final dates and amounts; your event team will reach out before each one.</p>
+  <div class="card" style="padding:6px 22px"><ul class="cl" id="cl" style="list-style:none;margin:0;padding:0"></ul></div>
+</section>
+
 <section class="block" id="glance">
   <span class="eyebrow">Your stay at a glance</span>
   <h2 id="g-h2">Your stay on The Farm</h2>
@@ -538,7 +545,7 @@ function render(){
       "<td style='white-space:nowrap;text-align:right'>"+(G.open?"<button class='linkbtn' data-edit='"+esc(g.id)+"'>Edit</button><button class='linkbtn danger' data-del='"+esc(g.id)+"'>Remove</button>":"")+"</td></tr>"}).join("")
     :"<tr><td colspan='5' class='empty'>No guests yet. Add your first guest to get started.</td></tr>";
   var homes=[];S.rooms.forEach(function(r){if(homes.indexOf(r.Home)<0)homes.push(r.Home)});
-  fillNotes();fillWaivers();fillFlow();fillEmail();
+  fillNotes();fillWaivers();fillFlow();fillEmail();fillChecklist();
   $("#rooms-board").innerHTML=homes.map(function(h){return "<div class='card home'><h3>"+esc(h)+"</h3>"+S.rooms.filter(function(r){return r.Home===h}).map(function(r){
     var gs=S.guests.filter(function(g){return g.Home===h&&g.Room===r.Room});
     return "<div class='rm'><div><b>"+esc(r.Room)+"</b><div style='font-size:12.5px;color:var(--ink-3)'>"+esc(r.Beds)+" · sleeps "+esc(r.Sleeps)+"</div></div><div class='who'>"+(gs.length?gs.map(function(g){return esc(g["First name"]+" "+g["Last name"])}).join("<br>"):"<span class='open'>Open</span>")+"</div></div>"}).join("")+"</div>"}).join("");
@@ -845,6 +852,25 @@ nf.addEventListener("submit",function(e){e.preventDefault();
     S=d;NOTES_DIRTY=false;render();$("#notes-msg").textContent="Saved. Your event team can see it now.";
   }).catch(function(){btn.disabled=false;$("#notes-msg").textContent="We couldn't reach The Farm just now. Try again in a moment."});
 });
+
+/* ---------- Checklist (dates from the arrival date; the signed agreement controls) ---------- */
+function addD(iso,n){var d=pd(iso);if(!d)return "";d.setDate(d.getDate()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fillChecklist(){var G=S.group,A=C.arrive;if(!A){$("#checklist").hidden=true;return}
+  var exp=G.expected||C.expected||S.guests.length||0,gs=S.guests,n=gs.length,all=function(f){return exp>0&&n>=exp&&gs.every(f)};
+  var today=new Date();today.setHours(0,0,0,0);
+  var items=[
+    {d:C.countDue||addD(A,-30),t:"Final guest, catering and bar counts",s:"After this date, numbers can't go down."},
+    {d:addD(A,-30),t:"Final payment",s:"Per your signed agreement."},
+    {d:G.closes||addD(A,-21),t:"Guest list complete",s:"First and last name and email for every guest. Editing closes on this date.",done:all(function(g){return g["First name"]&&g["Last name"]&&g.Email})},
+    {d:addD(A,-14),t:"Dietary needs and allergies",s:"Each guest's needs on the guest list, so our kitchen can plan.",done:all(function(g){return String(g["Dietary needs"]||"").trim()})},
+    {d:addD(A,-7),t:"Rooms chosen",s:"A room for every guest.",done:all(function(g){return g.Room})}];
+  if(G.waiverLink)items.push({d:addD(A,-7),t:"Waivers signed",s:"Every guest signs before arrival.",done:all(function(g){return g.waiver})});
+  items.push({d:addD(A,-7),t:"Arrival plans",s:"About when each guest will arrive.",done:all(function(g){return g["Arrival time"]})});
+  items.sort(function(a,b){return a.d.localeCompare(b.d)});
+  $("#cl").innerHTML=items.map(function(x,i){var past=pd(x.d)<today;var chip=x.done?"<span style='color:#2E6B3F;font-weight:600'>Done ✓</span>":x.done===false&&past?"<span style='color:#9B2C2C;font-weight:600'>Past due</span>":"<span style='color:var(--ink-3,#6b6b6b)'>"+(x.done===undefined?"We'll confirm with you":"To do")+"</span>";
+    return "<li style='display:flex;gap:16px;align-items:flex-start;padding:14px 0;"+(i?"border-top:1px solid rgba(0,0,0,.08)":"")+"'><div style='flex:none;width:160px;font-weight:600'>"+esc(nice(x.d))+"</div><div style='flex:1'><b>"+esc(x.t)+"</b><div class='hint' style='margin-top:2px'>"+esc(x.s)+"</div></div><div style='flex:none;text-align:right;font-size:13.5px'>"+chip+"</div></li>"}).join("");
+}
+
 
 /* ---------- Waivers ---------- */
 function fillWaivers(){var G=S.group,on=!!G.waiverLink;$("#waivers").hidden=!on;$("#nav-waivers").hidden=!on;if(!on)return;
