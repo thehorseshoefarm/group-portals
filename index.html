@@ -250,7 +250,7 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
 <section class="block" id="email">
   <span class="eyebrow">Start with one email</span>
   <h2>Email your group</h2>
-  <p class="lead">One email gathers everything: the details we need from each guest and the link to sign the guest waiver. Edit anything you like, then copy it into your own email or open it in your email app.</p>
+  <p class="lead">This email gathers the details we need from each guest, plus the link to sign the guest waiver. Use it as a template: edit anything you like, copy it into your own email, or reach your guests however works best for you.</p>
   <div class="card">
     <div class="f" style="display:grid;gap:14px">
       <label class="l">Subject<input id="em-subj" maxlength="200"></label>
@@ -406,17 +406,18 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
 <section class="block" id="farm">
   <span class="eyebrow">Around The Farm</span>
   <h2>What's here for your group</h2>
-  <p class="lead">Everything here comes with every stay. The <a href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">property map</a> shows where it all is.</p>
+  <p class="lead">Spa treatments are booked ahead; everything else here comes with every stay. The <a href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">property map</a> shows where it all is.</p>
   <div class="tools" style="margin:14px 0 18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">See the property map</a><a class="btn btn-ghost" href="https://thehorseshoefarm.com/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
   <div class="grid g3">
+    <div class="card" style="grid-column:1/-1;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--navy)"><div style="flex:1;min-width:240px"><b>The Stable Spa</b><div class="hint" style="margin:2px 0 8px">Book before you arrive. Availability isn't guaranteed.</div><div style="font-size:14.5px">A full-service spa in a converted horse barn, with treatments inspired by the mountains around The Farm: massage, bodywork, energy work, sound therapy and more. Book online or call (828) 393-3034, ext 2.</div></div><a class="btn btn-navy" href="https://thestablespa.com" target="_blank" rel="noopener">Book at The Stable Spa</a></div>
     <div class="card"><b>The Pool House</b><div class="hint" style="margin:2px 0 8px">Sunrise to sunset</div><div style="font-size:14.5px">Saltwater mountain-view pool, open year round. Hot tub, sauna, steam room and cold plunge (18 and older). Covered patio and fire pit.</div></div>
-    <div class="card"><b>The Silo Cookhouse</b><div class="hint" style="margin:2px 0 8px">Breakfast 8:00 to 10:00 am · lunch until 2:00 pm · bar from noon</div><div style="font-size:14.5px">Breakfast is included with every stay. Your group's meals are on your schedule above.</div></div>
+    <div class="card"><b>The Silo Cookhouse</b><div class="hint" style="margin:2px 0 8px">Breakfast 8:00 to 10:00 am · lunch until 2:00 pm · bar from noon</div><div style="font-size:14.5px">Breakfast is included with every stay. Your group's meals are on your schedule in the Your stay tab.</div></div>
     <div class="card"><b>The Farmhouse game room</b><div class="hint" style="margin:2px 0 8px">Opens at 9:00 am</div><div style="font-size:14.5px">Pool table, ping-pong, shuffleboard, board games, arts and crafts, and gear to borrow: balls, fishing rods and more.</div></div>
     <div class="card"><b>The grounds</b><div class="hint" style="margin:2px 0 8px">Any time</div><div style="font-size:14.5px">Nature trails and bike paths, The Labyrinth, The Silo's meditation space, the Covered Bridge, the hammock corner, pickleball, and the nightly fire pit with s'mores by The Silo.</div></div>
     <div class="card"><b>Water</b><div class="hint" style="margin:2px 0 8px">Swimming and fishing</div><div style="font-size:14.5px">The Watering Hole, a spring-fed pond for swimming and fishing, with a dock and a small beach. The Willow Pond is for fishing only. French Broad River views.</div></div>
     <div class="card"><b>The working farm</b><div class="hint" style="margin:2px 0 8px">Visit any time</div><div style="font-size:14.5px">The Animal Barn: horses, goats, sheep, chickens, ducks and geese. Pick up animal snacks at the front desk, and stay out of the pastures. Guided tours can be arranged.</div></div>
     <div class="card"><b>Self-guided walks</b><div class="hint" style="margin:2px 0 8px">Cards at check-in</div><div style="font-size:14.5px">The Ponder Wander, a four-stop meditative walk, and The Horse Shoe Hunt, a horseshoe scavenger hunt.</div></div>
-    <div class="card"><b>Front desk and gift shop</b><div class="hint" style="margin:2px 0 8px">The Welcome Barn, 8:00 am to 11:00 pm daily</div><div style="font-size:14.5px">Bike rentals, firewood, animal snacks, honey and farm goods.</div></div>
+    <div class="card"><b>Front desk and gift shop</b><div class="hint" style="margin:2px 0 8px">The Welcome Barn, 8:00 am to 11:00 pm daily</div><div style="font-size:14.5px">Complimentary bikes (check one out at the front desk), firewood, animal snacks, honey and farm goods.</div></div>
     <div class="card"><b>Housekeeping</b><div class="hint" style="margin:2px 0 8px">Daily, 10:00 am to 4:00 pm</div><div style="font-size:14.5px">Groceries can be delivered by Instacart, DoorDash and Whole Foods. Give your home's exact address, not the general farm address.</div></div>
   </div>
 </section>
@@ -862,8 +863,8 @@ function emailBody(){var a=C&&C.arrive?nice(C.arrive,true):"[arrival date]",d=C&
   "I'm so glad you're joining us at The Horse Shoe Farm in Hendersonville, NC, "+a+" to "+d+". To help The Farm get everything ready for us, please reply to this email by "+replyBy()+" with:\n\n"+
   "1. Your first and last name\n2. Your email\n3. Your mobile number\n4. The day you'll arrive and about what time\n"+
   "5. How you're traveling: driving, or flying (with your airport and flight)\n"+
-  "6. Any dietary needs: vegetarian, vegan, pescatarian, gluten free, dairy free, no pork, no red meat, kosher style, halal, or none\n"+
-  "7. Any food allergies, and how serious they are\n8. Any accessibility needs\n9. Anything we're celebrating, like a birthday or anniversary\n\n"+
+  "6. Any dietary needs or food allergies, and how serious\n"+
+  "7. Any accessibility needs\n8. Anything we're celebrating, like a birthday or anniversary\n\n"+
   (w?"Please also sign The Farm's guest waiver before we go. Use the same name you send me so it matches our list. When it asks where you're staying, choose any house or space if you don't know yet:\n"+w+"\n\n":"")+
   "A few good things to know:\n- Check-in is from 4:00 pm at The Welcome Barn, and check-out is 10:00 am.\n- The address is 155 Horse Shoe Farm Drive, Hendersonville, NC 28791.\n\n"+
   "Thank you, and I can't wait to see you there!\n\n"+(who()||"[Your name]");}
@@ -972,7 +973,7 @@ function emailSubject2(){return "Before we go: The Horse Shoe Farm, "+(C.arrive?
 function emailBody2(){var a=C&&C.arrive?nice(C.arrive,true):"[arrival date]",d=C&&C.depart?nice(C.depart,true):"[departure date]",w=S&&S.group&&S.group.waiverLink;
   return "Hi everyone,\n\nWe're almost there! Here's what to know before we head to The Horse Shoe Farm, "+a+" to "+d+".\n\n"+
   "Arriving\n- The address is 155 Horse Shoe Farm Drive, Hendersonville, NC 28791.\n- Check-in is at 4:00 pm at The Welcome Barn, where you'll get your door code. Arriving early? You're welcome to enjoy The Farm, and the front desk will let you know when your room is ready.\n- If you're not arriving with the group and need a late check-in, let me know so I can tell The Farm.\n- Check-out is 10:00 am.\n\n"+
-  "What to pack\n- Layers."+(WX.typical?" Most years around our dates, highs are about "+WX.typical.hi+"°F and lows about "+WX.typical.lo+"°F.":"")+"\n- A swimsuit: The Pool House is open year round, sunrise to sunset, with a pool, hot tub, sauna and steam room. In winter the pool isn't heated, so it doubles as a cold plunge.\n- Comfortable shoes for the trails.\n\n"+
+  "What to pack\n- Layers."+(WX.typical?" Most years around our dates, highs are about "+WX.typical.hi+"°F and lows about "+WX.typical.lo+"°F.":"")+"\n- A swimsuit: The Pool House is open year round, sunrise to sunset, with a saltwater pool, hot tub, sauna and steam room. In winter the pool isn't heated, so it doubles as a cold plunge.\n- Comfortable shoes for the trails.\n\n"+
   "While we're there\n- Want a spa treatment? Book your appointment at The Stable Spa before we arrive, since availability isn't guaranteed: https://thestablespa.com\n- Here's the property map: https://thehorseshoefarm.com/property-map\n- Wi-Fi details are in each room.\n- Visit The Animal Barn any time (animal snacks are at the front desk), and please stay out of the pastures.\n\n"+
   (w?"If you haven't signed The Farm's guest waiver yet, please do it before we go:\n"+w+"\n\n":"")+
   "Reaching The Farm\n- Front desk at The Welcome Barn, 8:00 am to 11:00 pm daily\n- (828) 393-3034: ext 1 reservations and lodging, ext 2 The Stable Spa, ext 3 The Silo Cookhouse, ext 6 guest services\n\nSee you soon!\n\n"+(who()||"[Your name]")}
