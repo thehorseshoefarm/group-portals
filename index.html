@@ -204,7 +204,7 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <div class="top-in">
     <img src="assets/logo.webp" alt="The Horse Shoe Farm · Lodging · Dining · Spa">
     <nav class="main" aria-label="Your group">
-      <a href="#glance">Your Stay</a><a href="#schedule">Schedule</a><a href="#guests">Guest List</a><a href="#waivers" id="nav-waivers" hidden>Waivers</a><a href="#about">Your Group</a><a href="#rooms">Rooms</a><a href="#spa">Spa</a><a href="#know">Know Before You Go</a>
+      <a href="#glance">Your Stay</a><a href="#schedule">Schedule</a><a href="#guests">Guest List</a><a href="#waivers" id="nav-waivers" hidden>Waivers</a><a href="#about">Your Group</a><a href="#rooms">Rooms</a><a href="#spa">Spa</a><a href="#farm">The Farm</a><a href="#know">Know Before You Go</a>
     </nav>
   </div>
 </header>
@@ -225,6 +225,10 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <span class="eyebrow">Start here</span>
   <h2>Getting your group ready, step by step</h2>
   <p class="lead">Everything for your stay lives on this page. Work through these steps in any order and come back as often as you like. Your event team at The Farm sees each change as you make it.</p>
+  <div class="card" id="ts-portal" hidden style="margin:18px 0 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--navy)">
+    <div style="flex:1;min-width:240px"><b>Contracts, payments and messages</b><div class="hint" style="margin-top:4px;font-size:14px">They live in your Tripleseat guest portal. This page is for planning your group's details. To message your event team, sign or pay, use Tripleseat.</div></div>
+    <a class="btn btn-navy" id="ts-link" href="#" target="_blank" rel="noopener">Open your Tripleseat portal</a>
+  </div>
   <ol class="flow" id="flow"></ol>
   <p class="hint" id="flow-close" style="margin-top:12px;font-size:13.5px"></p>
 </section>
@@ -271,6 +275,14 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
       <button type="button" class="btn btn-navy" id="em-copy">Copy the email</button>
     </div>
     <p class="hint" style="margin-top:12px">Prefer a spreadsheet? Send the template instead, then bring the answers back with <b>Paste your list</b> in the guest list below.</p>
+  </div>
+
+  <div class="card" style="margin-top:22px">
+    <b>A week before: "Before you arrive" email</b>
+    <div class="hint" style="margin:4px 0 12px">Send this to your group about a week before arrival. It answers what most guests ask: when to arrive, what to pack and how to reach us.</div>
+    <label class="l">Subject<input id="em2-subj" maxlength="200"></label>
+    <label class="l">Message<textarea id="em2-body" style="min-height:380px;font-size:14.5px;line-height:1.55"></textarea></label>
+    <div class="tools" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="hint" id="em2-msg" style="margin-right:auto"></span><a class="btn btn-ghost" id="em2-open" href="#">Open in my email</a><button type="button" class="btn btn-navy" id="em2-copy">Copy the email</button></div>
   </div>
 </section>
 
@@ -351,6 +363,47 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   </div>
 </section>
 
+<section class="block" id="farm">
+  <span class="eyebrow">Around The Farm</span>
+  <h2>What's here for your group</h2>
+  <p class="lead">Everything below comes with every stay. The <a href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">property map</a> shows where it all is.</p>
+  <div class="tools" style="margin:14px 0 18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">See the property map</a><a class="btn btn-ghost" href="https://thehorseshoefarm.com/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
+  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos and details for each home you're staying in</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+  <div class="grid g3">
+    <div class="card"><b>The Pool House</b><div class="hint" style="margin:2px 0 8px">Sunrise to sunset</div><div style="font-size:14.5px">Saltwater mountain-view pool, open year round. Hot tub, sauna, steam room and cold plunge (18 and older). Covered patio and fire pit.</div></div>
+    <div class="card"><b>The Silo Cookhouse</b><div class="hint" style="margin:2px 0 8px">Breakfast 8:00 to 10:00 am · lunch until 2:00 pm · bar from noon</div><div style="font-size:14.5px">Breakfast is included with every stay. Your group's meals are on your schedule above.</div></div>
+    <div class="card"><b>The Farmhouse game room</b><div class="hint" style="margin:2px 0 8px">Opens at 9:00 am</div><div style="font-size:14.5px">Pool table, ping-pong, shuffleboard, board games, arts and crafts, and gear to borrow: balls, fishing rods and more.</div></div>
+    <div class="card"><b>The grounds</b><div class="hint" style="margin:2px 0 8px">Any time</div><div style="font-size:14.5px">Nature trails and bike paths, The Labyrinth, The Silo's meditation space, the Covered Bridge, the hammock corner, pickleball, and the nightly fire pit with s'mores by The Silo.</div></div>
+    <div class="card"><b>Water</b><div class="hint" style="margin:2px 0 8px">Swimming and fishing</div><div style="font-size:14.5px">The Watering Hole, a spring-fed pond for swimming and fishing, with a dock and a small beach. The Willow Pond is for fishing only. French Broad River views.</div></div>
+    <div class="card"><b>The working farm</b><div class="hint" style="margin:2px 0 8px">Visit any time</div><div style="font-size:14.5px">The Animal Barn: horses, goats, sheep, chickens, ducks and geese. Pick up animal snacks at the front desk, and stay out of the pastures. Guided tours can be arranged.</div></div>
+    <div class="card"><b>Self-guided walks</b><div class="hint" style="margin:2px 0 8px">Cards at check-in</div><div style="font-size:14.5px">The Ponder Wander, a four-stop meditative walk, and The Horse Shoe Hunt, a horseshoe scavenger hunt.</div></div>
+    <div class="card"><b>Front desk and gift shop</b><div class="hint" style="margin:2px 0 8px">The Welcome Barn, 8:00 am to 11:00 pm daily</div><div style="font-size:14.5px">Bike rentals, firewood, animal snacks, honey and farm goods.</div></div>
+    <div class="card"><b>Housekeeping</b><div class="hint" style="margin:2px 0 8px">Daily, 10:00 am to 4:00 pm</div><div style="font-size:14.5px">Groceries can be delivered by Instacart, DoorDash and Whole Foods. Give your home's exact address, not the general farm address.</div></div>
+  </div>
+</section>
+
+<section class="block" id="weather">
+  <span class="eyebrow">Weather</span>
+  <h2>What to expect for your dates</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><b>Most years around your dates</b><div id="wx-typical" style="margin-top:8px;font-size:15px">Looking it up…</div><div class="hint" style="margin-top:8px">From the last five years of weather in the Hendersonville area.</div></div>
+    <div class="card"><b>The forecast</b><div id="wx-forecast" style="margin-top:8px;font-size:15px"></div><div class="hint" style="margin-top:10px">Curious what the Almanac says? <a href="https://www.almanac.com/weather/longrange/NC" target="_blank" rel="noopener">The Old Farmer's Almanac long-range forecast for North Carolina</a>.</div></div>
+  </div>
+</section>
+
+<section class="block" id="share" hidden>
+  <span class="eyebrow">Share your stay</span>
+  <h2>Our logo, photos and social</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><b>Logo</b><div style="margin:10px 0"><img src="assets/logo.webp" alt="The Horse Shoe Farm · Lodging · Dining · Spa" style="height:70px;width:auto"></div><a class="btn btn-ghost" href="assets/logo.webp" download="The-Horse-Shoe-Farm-logo.webp">Download the logo</a></div>
+    <div class="card"><dl class="kv">
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/thehorseshoefarm" target="_blank" rel="noopener">@thehorseshoefarm</a></dd>
+      <dt>Photos</dt><dd><a href="https://thehorseshoefarm.com/gallery" target="_blank" rel="noopener">The Farm's photo gallery</a></dd>
+      <dt id="mk-tags-k" hidden>Hashtags</dt><dd id="mk-tags" hidden></dd>
+    </dl><p class="hint" id="mk-photo" hidden style="margin-top:12px"></p></div>
+  </div>
+</section>
+
 <section class="block" id="know">
   <span class="eyebrow">Know before you go</span>
   <h2>Arriving at The Farm</h2>
@@ -363,10 +416,13 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
       <dt>Arriving late?</dt><dd>Guest Services will send your door code and directions by phone, text or email</dd>
     </dl></div>
     <div class="card"><dl class="kv">
-      <dt>Your event team</dt><dd><span id="owner">Your event team</span>, Sales &amp; Events</dd>
-      <dt>Phone</dt><dd>(828) 393-3034, ext 4</dd>
+      <dt>Main line</dt><dd><a href="tel:+18283933034">(828) 393-3034</a><span id="owner" hidden></span></dd>
+      <dt>Ext 1</dt><dd>Reservations and lodging</dd>
+      <dt>Ext 2</dt><dd>The Stable Spa</dd>
+      <dt>Ext 3</dt><dd>The Silo Cookhouse</dd>
+      <dt>Ext 4</dt><dd>Events and sales</dd>
+      <dt>Ext 6</dt><dd>Guest services</dd>
       <dt>Email</dt><dd>sales@thehorseshoefarm.com</dd>
-      <dt>Emergencies</dt><dd>Dial 911 and give your home's exact address</dd>
     </dl></div>
   </div>
 </section>
@@ -545,7 +601,7 @@ function render(){
       "<td style='white-space:nowrap;text-align:right'>"+(G.open?"<button class='linkbtn' data-edit='"+esc(g.id)+"'>Edit</button><button class='linkbtn danger' data-del='"+esc(g.id)+"'>Remove</button>":"")+"</td></tr>"}).join("")
     :"<tr><td colspan='5' class='empty'>No guests yet. Add your first guest to get started.</td></tr>";
   var homes=[];S.rooms.forEach(function(r){if(homes.indexOf(r.Home)<0)homes.push(r.Home)});
-  fillNotes();fillWaivers();fillFlow();fillEmail();fillChecklist();
+  fillNotes();fillWaivers();fillFlow();fillEmail();fillChecklist();fillTS();fillHomes();fillShare();fillWeather();fillEmail2();
   $("#rooms-board").innerHTML=homes.map(function(h){return "<div class='card home'><h3>"+esc(h)+"</h3>"+S.rooms.filter(function(r){return r.Home===h}).map(function(r){
     var gs=S.guests.filter(function(g){return g.Home===h&&g.Room===r.Room});
     return "<div class='rm'><div><b>"+esc(r.Room)+"</b><div style='font-size:12.5px;color:var(--ink-3)'>"+esc(r.Beds)+" · sleeps "+esc(r.Sleeps)+"</div></div><div class='who'>"+(gs.length?gs.map(function(g){return esc(g["First name"]+" "+g["Last name"])}).join("<br>"):"<span class='open'>Open</span>")+"</div></div>"}).join("")+"</div>"}).join("");
@@ -871,6 +927,47 @@ function fillChecklist(){var G=S.group,A=C.arrive;if(!A){$("#checklist").hidden=
     return "<li style='display:flex;gap:16px;align-items:flex-start;padding:14px 0;"+(i?"border-top:1px solid rgba(0,0,0,.08)":"")+"'><div style='flex:none;width:160px;font-weight:600'>"+esc(nice(x.d))+"</div><div style='flex:1'><b>"+esc(x.t)+"</b><div class='hint' style='margin-top:2px'>"+esc(x.s)+"</div></div><div style='flex:none;text-align:right;font-size:13.5px'>"+chip+"</div></li>"}).join("");
 }
 
+
+/* ---------- Tripleseat guest portal, homes, weather, share, before-you-arrive email (Nov 30) ---------- */
+var MK={hashtags:"",photoNote:""}; // marketing kit: fill in when Atlas sends them; rows stay hidden until set
+var HOME_URL=[[/magnolia/i,"the-magnolia-manor","The Magnolia Manor"],[/willow/i,"the-willow-house","The Willow House"],[/field/i,"the-field-cottage","The Field Cottage"],[/meadow/i,"the-meadow-cottage","The Meadow Cottage"],[/lily/i,"the-lily-cottage","The Lily Cottage"],[/hilltop/i,"the-hilltop-cottage","The Hilltop Cottage"],[/farmhouse/i,"the-farmhouse-loft","The Farmhouse Loft"],[/stable|loft|sun suite/i,"the-stable-spa-lofts","The Stable Spa Lofts"],[/pond|heron|cardinal|hawk/i,"the-pond-cottages","The Pond Cottages"]];
+function fillTS(){var id=String(C.tripleseat||"").replace(/\D/g,"");var b=$("#ts-portal");if(!id){b.hidden=true;return}
+  $("#ts-link").href="https://portal.tripleseat.com/public_profile/bookings/"+id;b.hidden=false}
+function fillHomes(){var seen={},out=[];(S.rooms||[]).forEach(function(r){var m=HOME_URL.find(function(x){return x[0].test(r.Home||"")});if(m&&!seen[m[1]]){seen[m[1]]=1;out.push(m)}});
+  $("#homes-card").hidden=!out.length;$("#home-links").innerHTML=out.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://thehorseshoefarm.com/homes/"+m[1]+"'>"+esc(m[2])+" ↗</a>"}).join("")}
+function fillShare(){$("#share").hidden=false;var t=String(MK.hashtags||"").trim(),n=String(MK.photoNote||"").trim();
+  $("#mk-tags-k").hidden=$("#mk-tags").hidden=!t;$("#mk-tags").textContent=t;$("#mk-photo").hidden=!n;$("#mk-photo").textContent=n}
+var WX={done:false,typical:null};
+function ymdD(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fillWeather(){if(WX.done||!C.arrive)return;WX.done=true;var LAT=35.32,LON=-82.46,A=pd(C.arrive),D=pd(C.depart)||pd(C.arrive);
+  var today=new Date();today.setHours(0,0,0,0);var cut=new Date(today);cut.setDate(cut.getDate()-7);var yrs=[];
+  for(var k=1;k<=8&&yrs.length<5;k++){var a=new Date(A),d=new Date(D);a.setFullYear(a.getFullYear()-k);d.setFullYear(d.getFullYear()-k);if(d<=cut)yrs.push([ymdD(a),ymdD(d)])}
+  Promise.all(yrs.map(function(y){return fetch("https://archive-api.open-meteo.com/v1/archive?latitude="+LAT+"&longitude="+LON+"&start_date="+y[0]+"&end_date="+y[1]+"&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FNew_York").then(function(r){return r.json()}).catch(function(){return null})}))
+  .then(function(rs){var hi=[],lo=[],wet=0,days=0;rs.forEach(function(j){if(!j||!j.daily)return;(j.daily.temperature_2m_max||[]).forEach(function(v,i){if(v==null)return;hi.push(v);lo.push(j.daily.temperature_2m_min[i]);days++;if((j.daily.precipitation_sum[i]||0)>=0.1)wet++})});
+    if(!days){$("#wx-typical").textContent="We couldn't load past weather just now. Try again later.";return}
+    var avg=function(a){return Math.round(a.reduce(function(s,v){return s+v},0)/a.length)};WX.typical={hi:avg(hi),lo:avg(lo)};
+    $("#wx-typical").innerHTML="Highs around <b>"+WX.typical.hi+"°F</b> and lows around <b>"+WX.typical.lo+"°F</b>. Rain fell on about "+Math.round(wet/days*100)+"% of these days.<div class='hint' style='margin-top:6px'>Pack layers: evenings run about "+(WX.typical.hi-WX.typical.lo)+" degrees cooler than afternoons.</div>";fillEmail2()});
+  var lead=Math.round((A-today)/864e5);
+  if(lead>15||D<today){$("#wx-forecast").textContent=D<today?"Your stay has passed.":"The day-by-day forecast shows here about two weeks before you arrive.";return}
+  var s=A<today?today:A,e=new Date(today);e.setDate(e.getDate()+15);if(D<e)e=D;
+  fetch("https://api.open-meteo.com/v1/forecast?latitude="+LAT+"&longitude="+LON+"&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&start_date="+ymdD(s)+"&end_date="+ymdD(e)).then(function(r){return r.json()}).then(function(j){var dd=j&&j.daily;if(!dd||!dd.time){throw 0}
+    $("#wx-forecast").innerHTML="<ul style='margin:0;padding-left:18px'>"+dd.time.map(function(t,i){return "<li>"+esc(nice(t))+": high "+Math.round(dd.temperature_2m_max[i])+"°F, low "+Math.round(dd.temperature_2m_min[i])+"°F"+(dd.precipitation_probability_max&&dd.precipitation_probability_max[i]!=null?", "+dd.precipitation_probability_max[i]+"% chance of rain":"")+"</li>"}).join("")+"</ul>"})
+  .catch(function(){$("#wx-forecast").textContent="The forecast didn't load just now. Try again later."})}
+function emailSubject2(){return "Before we go: The Horse Shoe Farm, "+(C.arrive?nice(C.arrive,true):"[arrival date]")}
+function emailBody2(){var a=C&&C.arrive?nice(C.arrive,true):"[arrival date]",d=C&&C.depart?nice(C.depart,true):"[departure date]",w=S&&S.group&&S.group.waiverLink;
+  return "Hi everyone,\n\nWe're almost there! Here's what to know before we head to The Horse Shoe Farm, "+a+" to "+d+".\n\n"+
+  "Arriving\n- The address is 155 Horse Shoe Farm Drive, Hendersonville, NC 28791.\n- Check-in is from 4:00 pm at The Welcome Barn, where you'll get your door code. Arriving after the front desk closes at 11:00 pm? Guest Services will send your door code and directions by phone, text or email.\n- Check-out is 10:00 am.\n- Mountain roads can be steep, winding or gravel. Four-wheel or all-wheel drive is strongly recommended in late fall, winter and early spring.\n\n"+
+  "What to pack\n- Layers."+(WX.typical?" Most years around our dates, highs are about "+WX.typical.hi+"°F and lows about "+WX.typical.lo+"°F.":"")+"\n- A swimsuit: The Pool House is open year round, sunrise to sunset, with a pool, hot tub, sauna and steam room.\n- Comfortable shoes for the trails.\n\n"+
+  "While we're there\n- Breakfast is included, 8:00 to 10:00 am at The Silo Cookhouse.\n- Here's the property map: https://thehorseshoefarm.com/property-map\n- Visit The Animal Barn any time (animal snacks are at the front desk), and please stay out of the pastures.\n- Groceries can be delivered by Instacart, DoorDash or Whole Foods. Give your home's exact address, not the general farm address.\n\n"+
+  (w?"If you haven't signed The Farm's guest waiver yet, please do it before we go:\n"+w+"\n\n":"")+
+  "Reaching The Farm\n- Front desk at The Welcome Barn, 8:00 am to 11:00 pm daily\n- (828) 393-3034: ext 1 reservations and lodging, ext 2 The Stable Spa, ext 3 The Silo Cookhouse, ext 6 guest services\n\nSee you soon!\n\n"+(who()||"[Your name]")}
+var EM2_EDITED=false;
+function setMailto2(){$("#em2-open").href="mailto:?subject="+encodeURIComponent($("#em2-subj").value)+"&body="+encodeURIComponent($("#em2-body").value)}
+function fillEmail2(){if(EM2_EDITED)return;$("#em2-subj").value=emailSubject2();$("#em2-body").value=emailBody2();setMailto2()}
+["#em2-subj","#em2-body"].forEach(function(id){$(id).addEventListener("input",function(){EM2_EDITED=true;setMailto2()})});
+$("#em2-copy").addEventListener("click",function(){var t="Subject: "+$("#em2-subj").value+"\n\n"+$("#em2-body").value;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("#em2-msg").textContent="Copied. Paste it into a new email to your group."})
+  .catch(function(){$("#em2-body").select();$("#em2-msg").textContent="Selected. Press Ctrl+C or Cmd+C to copy."})});
 
 /* ---------- Waivers ---------- */
 function fillWaivers(){var G=S.group,on=!!G.waiverLink;$("#waivers").hidden=!on;$("#nav-waivers").hidden=!on;if(!on)return;
