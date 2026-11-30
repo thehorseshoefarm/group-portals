@@ -46,7 +46,14 @@ nav.main a:hover{color:var(--navy)}
 .hero p{max-width:640px;color:rgba(250,247,239,.88);margin:0 0 10px;font-size:17px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 main{max-width:1080px;margin:0 auto;padding:12px 24px 80px}
-section.block{padding:44px 0 8px;scroll-margin-top:90px}
+section.block{padding:44px 0 8px;scroll-margin-top:136px}
+section.block.tab-off{display:none!important}
+nav.tabs{flex:1;justify-content:flex-end;min-width:0;display:flex;flex-wrap:nowrap!important;gap:4px;padding:0;background:none;box-shadow:none;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;font:600 13px/1 Raleway,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:transparent;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+nav.tabs button:hover{color:var(--navy)}
+nav.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.tab-next{display:flex;justify-content:flex-end;margin:28px 0 0}
 section.block > .eyebrow{display:block;margin-bottom:8px}
 section.block > h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
 .lead{color:var(--ink-3);max-width:680px;margin:0 0 22px}
@@ -120,7 +127,7 @@ footer.foot{background:var(--indigo);color:rgba(250,247,239,.78);text-align:cent
 footer.foot img{height:78px;width:auto;filter:brightness(0) invert(1);opacity:.92;display:block;margin:0 auto 14px}
 footer.foot b{display:block;font-family:var(--serif);font-weight:400;color:var(--cream);font-size:17px;margin-bottom:8px}
 .preview-bar{background:#FBF0D9;color:#8A5A00;font-size:13px;text-align:center;padding:8px 14px}
-@media (max-width:860px){.g2,.g3,.g4,.spa{grid-template-columns:1fr}.day{grid-template-columns:1fr;gap:10px}.ev{grid-template-columns:1fr;gap:2px}form.f{grid-template-columns:1fr}.room{grid-template-columns:1fr}nav.main{display:none}.hero-in{padding:40px 20px 36px}main{padding:8px 18px 60px}}
+@media (max-width:860px){.top-in{flex-wrap:wrap;gap:4px 16px;padding:6px 12px 8px}.top-in img{height:44px}nav.tabs{flex-basis:100%;justify-content:flex-start}nav.tabs button{padding:9px 11px;font-size:12px}.g2,.g3,.g4,.spa{grid-template-columns:1fr}.day{grid-template-columns:1fr;gap:10px}.ev{grid-template-columns:1fr;gap:2px}form.f{grid-template-columns:1fr}.room{grid-template-columns:1fr}nav.main{display:none}.hero-in{padding:40px 20px 36px}main{padding:8px 18px 60px}}
 </style>
 <style>
 .notice-bar{border-radius:8px;padding:14px 16px;font-size:14.5px;margin:0 0 18px}
@@ -203,8 +210,8 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
 <header class="top">
   <div class="top-in">
     <img src="assets/logo.webp" alt="The Horse Shoe Farm · Lodging · Dining · Spa">
-    <nav class="main" aria-label="Your group">
-      <a href="#glance">Your Stay</a><a href="#schedule">Schedule</a><a href="#guests">Guest List</a><a href="#waivers" id="nav-waivers" hidden>Waivers</a><a href="#about">Your Group</a><a href="#rooms">Rooms</a><a href="#spa">Spa</a><a href="#farm">The Farm</a><a href="#know">Know Before You Go</a>
+    <nav class="tabs" role="tablist" aria-label="Sections of your page">
+      <button role="tab" data-tab="start" aria-selected="true">Start here</button><button role="tab" data-tab="stay" aria-selected="false">Your stay</button><button role="tab" data-tab="guests" aria-selected="false">Guests</button><button role="tab" data-tab="group" aria-selected="false">Your group</button><button role="tab" data-tab="farm" aria-selected="false">The Farm</button>
     </nav>
   </div>
 </header>
@@ -368,7 +375,7 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <h2>What's here for your group</h2>
   <p class="lead">Everything below comes with every stay. The <a href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">property map</a> shows where it all is.</p>
   <div class="tools" style="margin:14px 0 18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">See the property map</a><a class="btn btn-ghost" href="https://thehorseshoefarm.com/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
-  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos and details for each home you're staying in</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos, details and floor plans for each home you're staying in</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div><div id="fp-wrap" hidden style="margin-top:14px"><div class="hint" style="margin-bottom:8px">Floor plans (PDF) to help you place guests</div><div id="fp-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div></div>
   <div class="grid g3">
     <div class="card"><b>The Pool House</b><div class="hint" style="margin:2px 0 8px">Sunrise to sunset</div><div style="font-size:14.5px">Saltwater mountain-view pool, open year round. Hot tub, sauna, steam room and cold plunge (18 and older). Covered patio and fire pit.</div></div>
     <div class="card"><b>The Silo Cookhouse</b><div class="hint" style="margin:2px 0 8px">Breakfast 8:00 to 10:00 am · lunch until 2:00 pm · bar from noon</div><div style="font-size:14.5px">Breakfast is included with every stay. Your group's meals are on your schedule above.</div></div>
@@ -391,16 +398,12 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   </div>
 </section>
 
-<section class="block" id="share" hidden>
+<section class="block" id="share">
   <span class="eyebrow">Share your stay</span>
-  <h2>Our logo, photos and social</h2>
+  <h2>Photos, logos and social</h2>
   <div class="grid g2" style="margin-top:18px">
-    <div class="card"><b>Logo</b><div style="margin:10px 0"><img src="assets/logo.webp" alt="The Horse Shoe Farm · Lodging · Dining · Spa" style="height:70px;width:auto"></div><a class="btn btn-ghost" href="assets/logo.webp" download="The-Horse-Shoe-Farm-logo.webp">Download the logo</a></div>
-    <div class="card"><dl class="kv">
-      <dt>Instagram</dt><dd><a href="https://www.instagram.com/thehorseshoefarm" target="_blank" rel="noopener">@thehorseshoefarm</a></dd>
-      <dt>Photos</dt><dd><a href="https://thehorseshoefarm.com/gallery" target="_blank" rel="noopener">The Farm's photo gallery</a></dd>
-      <dt id="mk-tags-k" hidden>Hashtags</dt><dd id="mk-tags" hidden></dd>
-    </dl><p class="hint" id="mk-photo" hidden style="margin-top:12px"></p></div>
+    <div class="card"><b>Promoting your event</b><p style="font-size:15px;margin:10px 0 0">You're welcome to use any of The Horse Shoe Farm's photos or logos to promote your event. Copy them right from <a href="https://thehorseshoefarm.com" target="_blank" rel="noopener">our website</a> or <a href="https://thehorseshoefarm.com/gallery" target="_blank" rel="noopener">photo gallery</a>.</p><p style="font-size:15px;margin:10px 0 0">If there's a specific picture you'd like but can't copy, email a screenshot of it to <a href="mailto:sales@thehorseshoefarm.com">sales@thehorseshoefarm.com</a> and we'll send you the file.</p></div>
+    <div class="card"><b>Follow and tag us</b><p style="font-size:15px;margin:10px 0 12px">While you're here, share photos of The Farm with your group and tag us. We love seeing them.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://www.instagram.com/thehorseshoefarm" target="_blank" rel="noopener">Instagram @thehorseshoefarm</a><a class="btn btn-ghost" href="https://www.facebook.com/thehorseshoefarm" target="_blank" rel="noopener">Facebook</a></div></div>
   </div>
 </section>
 
@@ -929,14 +932,25 @@ function fillChecklist(){var G=S.group,A=C.arrive;if(!A){$("#checklist").hidden=
 
 
 /* ---------- Tripleseat guest portal, homes, weather, share, before-you-arrive email (Nov 30) ---------- */
-var MK={hashtags:"",photoNote:""}; // marketing kit: fill in when Atlas sends them; rows stay hidden until set
+var FP=[[/farmhouse/i,"1bavKjPCHCnNVzBU2cHr1c1ZIK0oRhXy4","The Farmhouse Loft"],[/heron/i,"10FwAqcRFCMujWiSB4kBscgxCrP9Edp_w","The Blue Heron Cottage"],[/hawk/i,"1Ty80qmrYBZyx3VkwXzNVYVUkPgcgBEOA","The Hawk Cottage"],[/lily/i,"1MwcCOj3WolBBf4Uwu6fWas5BnVJmmpEK","The Lily Cottage"],[/meadow/i,"1u9vsGFq0C3diHI2u0xENZvKZTUuu-kOt","The Meadow Cottage"],[/field/i,"1oGZSbK8xl5an8Sk4340NCARhvKASpyIa","The Field Cottage"],[/hilltop/i,"1a0HFsb7hrBtNBkkN4dSzk_AZ1i773iAS","The Hilltop Cottage"],[/willow/i,"155aB_eTFuBEm7EWgKz87_8rdSu92IoyP","The Willow House"],[/stable|loft|sun suite/i,"13CFfuTBTnFcnJs0n8wJaihWKpH3x9xNP","The Stable Spa Lofts"],[/magnolia/i,"1FVtnmUqIl-WYPCglb7Cq32Hanf1_fGcd","The Magnolia Manor"]]; // Drive: Group Portal · Home Floor Plans (2026), shared view-only by link
 var HOME_URL=[[/magnolia/i,"the-magnolia-manor","The Magnolia Manor"],[/willow/i,"the-willow-house","The Willow House"],[/field/i,"the-field-cottage","The Field Cottage"],[/meadow/i,"the-meadow-cottage","The Meadow Cottage"],[/lily/i,"the-lily-cottage","The Lily Cottage"],[/hilltop/i,"the-hilltop-cottage","The Hilltop Cottage"],[/farmhouse/i,"the-farmhouse-loft","The Farmhouse Loft"],[/stable|loft|sun suite/i,"the-stable-spa-lofts","The Stable Spa Lofts"],[/pond|heron|cardinal|hawk/i,"the-pond-cottages","The Pond Cottages"]];
 function fillTS(){var id=String(C.tripleseat||"").replace(/\D/g,"");var b=$("#ts-portal");if(!id){b.hidden=true;return}
   $("#ts-link").href="https://portal.tripleseat.com/public_profile/bookings/"+id;b.hidden=false}
 function fillHomes(){var seen={},out=[];(S.rooms||[]).forEach(function(r){var m=HOME_URL.find(function(x){return x[0].test(r.Home||"")});if(m&&!seen[m[1]]){seen[m[1]]=1;out.push(m)}});
-  $("#homes-card").hidden=!out.length;$("#home-links").innerHTML=out.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://thehorseshoefarm.com/homes/"+m[1]+"'>"+esc(m[2])+" ↗</a>"}).join("")}
-function fillShare(){$("#share").hidden=false;var t=String(MK.hashtags||"").trim(),n=String(MK.photoNote||"").trim();
-  $("#mk-tags-k").hidden=$("#mk-tags").hidden=!t;$("#mk-tags").textContent=t;$("#mk-photo").hidden=!n;$("#mk-photo").textContent=n}
+  $("#homes-card").hidden=!out.length;$("#home-links").innerHTML=out.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://thehorseshoefarm.com/homes/"+m[1]+"'>"+esc(m[2])+" ↗</a>"}).join("");
+  var fs={},fp=[];(S.rooms||[]).forEach(function(r){var m=FP.find(function(x){return x[0].test(r.Home||"")});if(m&&!fs[m[1]]){fs[m[1]]=1;fp.push(m)}});
+  $("#fp-wrap").hidden=!fp.length;$("#fp-links").innerHTML=fp.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://drive.google.com/file/d/"+m[1]+"/view'>"+esc(m[2])+" floor plan ↗</a>"}).join("")}
+function fillShare(){}
+/* ---------- Tabs (Nov 30) ---------- */
+var TABS={start:["start","checklist"],stay:["glance","schedule","weather","know"],guests:["email","guests","waivers","rooms"],group:["about","spa"],farm:["farm","share"]},TAB_OF={},CUR_TAB="start";
+Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id){TAB_OF[id]=t})});
+function showTab(t,target){if(!TABS[t])t="start";CUR_TAB=t;
+  Array.prototype.forEach.call(document.querySelectorAll("main section.block"),function(sec){sec.classList.toggle("tab-off",TAB_OF[sec.id]!==t)});
+  Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false")});
+  if(target){target.scrollIntoView({behavior:"smooth",block:"start"})}else{var m=document.querySelector("main");var y=m.getBoundingClientRect().top+window.pageYOffset-140;if(window.pageYOffset>y)window.scrollTo({top:y,behavior:"smooth"})}}
+document.querySelector("nav.tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(b)showTab(b.dataset.tab)});
+document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute("href").slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;var sec=el.closest("section.block");if(!sec||!TAB_OF[sec.id])return;e.preventDefault();showTab(TAB_OF[sec.id],el)});
+showTab("start");
 var WX={done:false,typical:null};
 function ymdD(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function fillWeather(){if(WX.done||!C.arrive)return;WX.done=true;var LAT=35.32,LON=-82.46,A=pd(C.arrive),D=pd(C.depart)||pd(C.arrive);
@@ -970,7 +984,7 @@ $("#em2-copy").addEventListener("click",function(){var t="Subject: "+$("#em2-sub
   .catch(function(){$("#em2-body").select();$("#em2-msg").textContent="Selected. Press Ctrl+C or Cmd+C to copy."})});
 
 /* ---------- Waivers ---------- */
-function fillWaivers(){var G=S.group,on=!!G.waiverLink;$("#waivers").hidden=!on;$("#nav-waivers").hidden=!on;if(!on)return;
+function fillWaivers(){var G=S.group,on=!!G.waiverLink;$("#waivers").hidden=!on;if(!on)return;
   var exp=G.expected||C.expected||S.guests.length||0,signed=S.guests.filter(function(g){return g.waiver}).length;
   $("#p-waiver").textContent=signed+" of "+(exp||S.guests.length);$("#b-waiver").style.width=pct(signed,exp||S.guests.length)+"%";
   $("#waiver-url").value=G.waiverLink;$("#waiver-open").href=G.waiverLink;
