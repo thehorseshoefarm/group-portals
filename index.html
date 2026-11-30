@@ -45,6 +45,7 @@ nav.main a:hover{color:var(--navy)}
 .hero h1{color:var(--cream);font-size:clamp(32px,4.4vw,48px);line-height:1.1;margin:12px 0 14px}
 .hero p{max-width:640px;color:rgba(250,247,239,.88);margin:0 0 10px;font-size:17px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero.compact .hero-in{padding-top:26px;padding-bottom:24px}.hero.compact h1{font-size:clamp(24px,3vw,32px);margin:8px 0 0}.hero.compact p{display:none}
 main{max-width:1080px;margin:0 auto;padding:12px 24px 80px}
 section.block{padding:44px 0 8px;scroll-margin-top:136px}
 section.block.tab-off{display:none!important}
@@ -127,7 +128,7 @@ footer.foot{background:var(--indigo);color:rgba(250,247,239,.78);text-align:cent
 footer.foot img{height:78px;width:auto;filter:brightness(0) invert(1);opacity:.92;display:block;margin:0 auto 14px}
 footer.foot b{display:block;font-family:var(--serif);font-weight:400;color:var(--cream);font-size:17px;margin-bottom:8px}
 .preview-bar{background:#FBF0D9;color:#8A5A00;font-size:13px;text-align:center;padding:8px 14px}
-@media (max-width:860px){.top-in{flex-wrap:wrap;gap:4px 16px;padding:6px 12px 8px}.top-in img{height:44px}nav.tabs{flex-basis:100%;justify-content:flex-start}nav.tabs button{padding:9px 11px;font-size:12px}.g2,.g3,.g4,.spa{grid-template-columns:1fr}.day{grid-template-columns:1fr;gap:10px}.ev{grid-template-columns:1fr;gap:2px}form.f{grid-template-columns:1fr}.room{grid-template-columns:1fr}nav.main{display:none}.hero-in{padding:40px 20px 36px}main{padding:8px 18px 60px}}
+@media (max-width:860px){.top-in{flex-wrap:wrap;gap:4px 16px;padding:6px 12px 8px}.top-in img{height:44px}nav.tabs{flex-basis:100%;justify-content:flex-start}nav.tabs{gap:2px}nav.tabs button{padding:9px 9px;font-size:11.5px;letter-spacing:.06em}.g2,.g3,.g4,.spa{grid-template-columns:1fr}.day{grid-template-columns:1fr;gap:10px}.ev{grid-template-columns:1fr;gap:2px}form.f{grid-template-columns:1fr}.room{grid-template-columns:1fr}nav.main{display:none}.hero-in{padding:40px 20px 36px}main{padding:8px 18px 60px}}
 </style>
 <style>
 .notice-bar{border-radius:8px;padding:14px 16px;font-size:14.5px;margin:0 0 18px}
@@ -211,7 +212,7 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <div class="top-in">
     <img src="assets/logo.webp" alt="The Horse Shoe Farm · Lodging · Dining · Spa">
     <nav class="tabs" role="tablist" aria-label="Sections of your page">
-      <button role="tab" data-tab="start" aria-selected="true">Start here</button><button role="tab" data-tab="stay" aria-selected="false">Your stay</button><button role="tab" data-tab="guests" aria-selected="false">Guests</button><button role="tab" data-tab="group" aria-selected="false">Your group</button><button role="tab" data-tab="farm" aria-selected="false">The Farm</button>
+      <button role="tab" data-tab="start" aria-selected="true">Start here</button><button role="tab" data-tab="stay" aria-selected="false">Your stay</button><button role="tab" data-tab="guests" aria-selected="false">Guests</button><button role="tab" data-tab="farm" aria-selected="false">The Farm</button>
     </nav>
   </div>
 </header>
@@ -222,7 +223,6 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
     <h1 id="h-title">Welcome</h1>
     <p>On behalf of the entire Horse Shoe Farm Family, welcome.</p>
     <p>This page is for you as the organizer. Add your guests, tell us who stays where, and update it any time before editing closes. Your event team at The Farm sees every change.</p>
-    <div class="actions"><a class="btn btn-cream" href="#start">Start here</a><a class="btn btn-navy" style="background:transparent;box-shadow:inset 0 0 0 1px rgba(250,247,239,.5)" href="#schedule">See the schedule</a></div>
   </div>
 </section>
 
@@ -231,7 +231,7 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
 <section class="block" id="start">
   <span class="eyebrow">Start here</span>
   <h2>Getting your group ready, step by step</h2>
-  <p class="lead">Everything for your stay lives on this page. Work through these steps in any order and come back as often as you like. Your event team at The Farm sees each change as you make it.</p>
+  <p class="lead">Everything for your stay lives on these four tabs. Work through these steps in any order and come back as often as you like. Your event team at The Farm sees each change as you make it.</p>
   <div class="card" id="ts-portal" hidden style="margin:18px 0 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--navy)">
     <div style="flex:1;min-width:240px"><b>Contracts, payments and messages</b><div class="hint" style="margin-top:4px;font-size:14px">They live in your Tripleseat guest portal. This page is for planning your group's details. To message your event team, sign or pay, use Tripleseat.</div></div>
     <a class="btn btn-navy" id="ts-link" href="#" target="_blank" rel="noopener">Open your Tripleseat portal</a>
@@ -245,24 +245,6 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <h2>What we need, and when</h2>
   <p class="lead">Dates count back from your arrival. Your signed agreement always controls the final dates and amounts; your event team will reach out before each one.</p>
   <div class="card" style="padding:6px 22px"><ul class="cl" id="cl" style="list-style:none;margin:0;padding:0"></ul></div>
-</section>
-
-<section class="block" id="glance">
-  <span class="eyebrow">Your stay at a glance</span>
-  <h2 id="g-h2">Your stay on The Farm</h2>
-  <div class="grid g4" style="margin-top:18px">
-    <div class="card fact"><div class="k">Arrive</div><div class="v" id="f-arrive"></div><div class="s">Check in from 4:00 pm at The Welcome Barn</div></div>
-    <div class="card fact"><div class="k">Depart</div><div class="v" id="f-depart"></div><div class="s">Check out by 10:00 am</div></div>
-    <div class="card fact"><div class="k">Guests</div><div class="v" id="f-expected"></div><div class="s" id="f-countdue"></div></div>
-    <div class="card fact"><div class="k">Guest list closes</div><div class="v" id="f-closes"></div><div class="s">After that, call or email us with changes</div></div>
-  </div>
-</section>
-
-<section class="block" id="schedule">
-  <span class="eyebrow">Day by day</span>
-  <h2>Your schedule</h2>
-  <p class="lead" id="sched-lead"></p>
-  <div class="card" id="sched"></div>
 </section>
 
 <section class="block" id="email">
@@ -290,6 +272,67 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
     <label class="l">Subject<input id="em2-subj" maxlength="200"></label>
     <label class="l">Message<textarea id="em2-body" style="min-height:380px;font-size:14.5px;line-height:1.55"></textarea></label>
     <div class="tools" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="hint" id="em2-msg" style="margin-right:auto"></span><a class="btn btn-ghost" id="em2-open" href="#">Open in my email</a><button type="button" class="btn btn-navy" id="em2-copy">Copy the email</button></div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <span class="eyebrow">For our team</span>
+  <h2>Tell us about your group</h2>
+  <p class="lead">Anything you share here goes to the Horse Shoe Farm team taking care of your group, so everyone from the kitchen to Guest Services knows what matters to you.</p>
+  <div class="card">
+    <form id="notes-form" class="f" style="display:grid;gap:16px">
+      <label class="l">About your group<textarea name="about" maxlength="2000" style="min-height:96px" placeholder="Who's coming, what brings you together, and what you hope everyone takes home"></textarea></label>
+      <label class="l">Needs and requests for our team<textarea name="needs" maxlength="2000" style="min-height:96px" placeholder="Accessibility or mobility, quiet spaces, setup for your sessions, timing, anything we should plan around"></textarea></label>
+      <label class="l">Anything else we should know<textarea name="other" maxlength="2000" style="min-height:84px" placeholder="Celebrations, surprises, things to avoid"></textarea></label>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="hint" id="notes-msg" style="margin-right:auto"></span><button class="btn btn-navy" id="notes-save">Save notes</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="block" id="glance">
+  <span class="eyebrow">Your stay at a glance</span>
+  <h2 id="g-h2">Your stay on The Farm</h2>
+  <div class="grid g4" style="margin-top:18px">
+    <div class="card fact"><div class="k">Arrive</div><div class="v" id="f-arrive"></div><div class="s">Check in from 4:00 pm at The Welcome Barn</div></div>
+    <div class="card fact"><div class="k">Depart</div><div class="v" id="f-depart"></div><div class="s">Check out by 10:00 am</div></div>
+    <div class="card fact"><div class="k">Guests</div><div class="v" id="f-expected"></div><div class="s" id="f-countdue"></div></div>
+    <div class="card fact"><div class="k">Guest list closes</div><div class="v" id="f-closes"></div><div class="s">After that, call or email us with changes</div></div>
+  </div>
+</section>
+
+<section class="block" id="schedule">
+  <span class="eyebrow">Day by day</span>
+  <h2>Your schedule</h2>
+  <p class="lead" id="sched-lead"></p>
+  <div class="card" id="sched"></div>
+</section>
+
+<section class="block" id="spa">
+  <div class="spa">
+    <div>
+      <div class="eyebrow">The Stable Spa</div>
+      <h2>Add a spa credit for your group</h2>
+      <p>The treatment begins before you reach the spa. It's in the mountain air, the open fields, the quiet rhythm of The Farm.</p>
+      <p>Many groups give each guest a spa credit. Everyone chooses the treatment that suits them, and we take care of the rest. Choose an amount and we'll follow up with the details.</p>
+    </div>
+    <div>
+      <div class="credits" role="group" aria-label="Spa credit per guest">
+        <button class="credit" data-credit="75" aria-pressed="false"><div class="amt">$75</div><div class="per">Per guest</div></button>
+        <button class="credit" data-credit="100" aria-pressed="false"><div class="amt">$100</div><div class="per">Per guest</div></button>
+        <button class="credit" data-credit="150" aria-pressed="false"><div class="amt">$150</div><div class="per">Per guest</div></button>
+        <button class="credit" data-credit="200" aria-pressed="false"><div class="amt">$200</div><div class="per">Per guest</div></button>
+      </div>
+      <div style="margin-top:14px"><a class="btn btn-cream" id="spa-ask" style="width:100%" href="mailto:sales@thehorseshoefarm.com">Ask us about a spa credit</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="weather">
+  <span class="eyebrow">Weather</span>
+  <h2>What to expect for your dates</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><b>Most years around your dates</b><div id="wx-typical" style="margin-top:8px;font-size:15px">Looking it up…</div><div class="hint" style="margin-top:8px">From the last five years of weather in the Hendersonville area.</div></div>
+    <div class="card"><b>The forecast</b><div id="wx-forecast" style="margin-top:8px;font-size:15px"></div><div class="hint" style="margin-top:10px">Curious what the Almanac says? <a href="https://www.almanac.com/weather/longrange/NC" target="_blank" rel="noopener">The Old Farmer's Almanac long-range forecast for North Carolina</a>.</div></div>
   </div>
 </section>
 
@@ -329,82 +372,12 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   </div>
 </section>
 
-<section class="block" id="about">
-  <span class="eyebrow">For our team</span>
-  <h2>Tell us about your group</h2>
-  <p class="lead">Anything you share here goes to the Horse Shoe Farm team taking care of your group, so everyone from the kitchen to Guest Services knows what matters to you.</p>
-  <div class="card">
-    <form id="notes-form" class="f" style="display:grid;gap:16px">
-      <label class="l">About your group<textarea name="about" maxlength="2000" style="min-height:96px" placeholder="Who's coming, what brings you together, and what you hope everyone takes home"></textarea></label>
-      <label class="l">Needs and requests for our team<textarea name="needs" maxlength="2000" style="min-height:96px" placeholder="Accessibility or mobility, quiet spaces, setup for your sessions, timing, anything we should plan around"></textarea></label>
-      <label class="l">Anything else we should know<textarea name="other" maxlength="2000" style="min-height:84px" placeholder="Celebrations, surprises, things to avoid"></textarea></label>
-      <div style="display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap"><span class="hint" id="notes-msg" style="margin-right:auto"></span><button class="btn btn-navy" id="notes-save">Save notes</button></div>
-    </form>
-  </div>
-</section>
-
 <section class="block" id="rooms">
   <span class="eyebrow">Who stays where</span>
   <h2>Your rooms</h2>
   <p class="lead">Choose a room for each guest when you add or edit them. Our Guest Services team sets up your reservations from this list.</p>
+  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos, details and floor plans to help you decide who stays where</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div><div id="fp-wrap" hidden style="margin-top:14px"><div class="hint" style="margin-bottom:8px">Floor plans (PDF) to help you place guests · <a href="https://drive.google.com/file/d/14YY-pqCQx_0PcS42nDVr7Emb5Ec3vxwY/view" target="_blank" rel="noopener">all homes in one PDF</a></div><div id="fp-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div></div>
   <div class="homes-board" id="rooms-board"></div>
-</section>
-
-<section class="block" id="spa">
-  <div class="spa">
-    <div>
-      <div class="eyebrow">The Stable Spa</div>
-      <h2>Add a spa credit for your group</h2>
-      <p>The treatment begins before you reach the spa. It's in the mountain air, the open fields, the quiet rhythm of The Farm.</p>
-      <p>Many groups give each guest a spa credit. Everyone chooses the treatment that suits them, and we take care of the rest. Choose an amount and we'll follow up with the details.</p>
-    </div>
-    <div>
-      <div class="credits" role="group" aria-label="Spa credit per guest">
-        <button class="credit" data-credit="75" aria-pressed="false"><div class="amt">$75</div><div class="per">Per guest</div></button>
-        <button class="credit" data-credit="100" aria-pressed="false"><div class="amt">$100</div><div class="per">Per guest</div></button>
-        <button class="credit" data-credit="150" aria-pressed="false"><div class="amt">$150</div><div class="per">Per guest</div></button>
-        <button class="credit" data-credit="200" aria-pressed="false"><div class="amt">$200</div><div class="per">Per guest</div></button>
-      </div>
-      <div style="margin-top:14px"><a class="btn btn-cream" id="spa-ask" style="width:100%" href="mailto:sales@thehorseshoefarm.com">Ask us about a spa credit</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="farm">
-  <span class="eyebrow">Around The Farm</span>
-  <h2>What's here for your group</h2>
-  <p class="lead">Everything below comes with every stay. The <a href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">property map</a> shows where it all is.</p>
-  <div class="tools" style="margin:14px 0 18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">See the property map</a><a class="btn btn-ghost" href="https://thehorseshoefarm.com/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
-  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos, details and floor plans for each home you're staying in</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div><div id="fp-wrap" hidden style="margin-top:14px"><div class="hint" style="margin-bottom:8px">Floor plans (PDF) to help you place guests · <a href="https://drive.google.com/file/d/14YY-pqCQx_0PcS42nDVr7Emb5Ec3vxwY/view" target="_blank" rel="noopener">all homes in one PDF</a></div><div id="fp-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div></div>
-  <div class="grid g3">
-    <div class="card"><b>The Pool House</b><div class="hint" style="margin:2px 0 8px">Sunrise to sunset</div><div style="font-size:14.5px">Saltwater mountain-view pool, open year round. Hot tub, sauna, steam room and cold plunge (18 and older). Covered patio and fire pit.</div></div>
-    <div class="card"><b>The Silo Cookhouse</b><div class="hint" style="margin:2px 0 8px">Breakfast 8:00 to 10:00 am · lunch until 2:00 pm · bar from noon</div><div style="font-size:14.5px">Breakfast is included with every stay. Your group's meals are on your schedule above.</div></div>
-    <div class="card"><b>The Farmhouse game room</b><div class="hint" style="margin:2px 0 8px">Opens at 9:00 am</div><div style="font-size:14.5px">Pool table, ping-pong, shuffleboard, board games, arts and crafts, and gear to borrow: balls, fishing rods and more.</div></div>
-    <div class="card"><b>The grounds</b><div class="hint" style="margin:2px 0 8px">Any time</div><div style="font-size:14.5px">Nature trails and bike paths, The Labyrinth, The Silo's meditation space, the Covered Bridge, the hammock corner, pickleball, and the nightly fire pit with s'mores by The Silo.</div></div>
-    <div class="card"><b>Water</b><div class="hint" style="margin:2px 0 8px">Swimming and fishing</div><div style="font-size:14.5px">The Watering Hole, a spring-fed pond for swimming and fishing, with a dock and a small beach. The Willow Pond is for fishing only. French Broad River views.</div></div>
-    <div class="card"><b>The working farm</b><div class="hint" style="margin:2px 0 8px">Visit any time</div><div style="font-size:14.5px">The Animal Barn: horses, goats, sheep, chickens, ducks and geese. Pick up animal snacks at the front desk, and stay out of the pastures. Guided tours can be arranged.</div></div>
-    <div class="card"><b>Self-guided walks</b><div class="hint" style="margin:2px 0 8px">Cards at check-in</div><div style="font-size:14.5px">The Ponder Wander, a four-stop meditative walk, and The Horse Shoe Hunt, a horseshoe scavenger hunt.</div></div>
-    <div class="card"><b>Front desk and gift shop</b><div class="hint" style="margin:2px 0 8px">The Welcome Barn, 8:00 am to 11:00 pm daily</div><div style="font-size:14.5px">Bike rentals, firewood, animal snacks, honey and farm goods.</div></div>
-    <div class="card"><b>Housekeeping</b><div class="hint" style="margin:2px 0 8px">Daily, 10:00 am to 4:00 pm</div><div style="font-size:14.5px">Groceries can be delivered by Instacart, DoorDash and Whole Foods. Give your home's exact address, not the general farm address.</div></div>
-  </div>
-</section>
-
-<section class="block" id="weather">
-  <span class="eyebrow">Weather</span>
-  <h2>What to expect for your dates</h2>
-  <div class="grid g2" style="margin-top:18px">
-    <div class="card"><b>Most years around your dates</b><div id="wx-typical" style="margin-top:8px;font-size:15px">Looking it up…</div><div class="hint" style="margin-top:8px">From the last five years of weather in the Hendersonville area.</div></div>
-    <div class="card"><b>The forecast</b><div id="wx-forecast" style="margin-top:8px;font-size:15px"></div><div class="hint" style="margin-top:10px">Curious what the Almanac says? <a href="https://www.almanac.com/weather/longrange/NC" target="_blank" rel="noopener">The Old Farmer's Almanac long-range forecast for North Carolina</a>.</div></div>
-  </div>
-</section>
-
-<section class="block" id="share">
-  <span class="eyebrow">Share your stay</span>
-  <h2>Photos, logos and social</h2>
-  <div class="grid g2" style="margin-top:18px">
-    <div class="card"><b>Promoting your event</b><p style="font-size:15px;margin:10px 0 0">You're welcome to use any of The Horse Shoe Farm's photos or logos to promote your event. Copy them right from <a href="https://thehorseshoefarm.com" target="_blank" rel="noopener">our website</a> or <a href="https://thehorseshoefarm.com/gallery" target="_blank" rel="noopener">photo gallery</a>.</p><p style="font-size:15px;margin:10px 0 0">If there's a specific picture you'd like but can't copy, email a screenshot of it to <a href="mailto:sales@thehorseshoefarm.com">sales@thehorseshoefarm.com</a> and we'll send you the file.</p></div>
-    <div class="card"><b>Follow and tag us</b><p style="font-size:15px;margin:10px 0 12px">While you're here, share photos of The Farm with your group and tag us. We love seeing them.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://www.instagram.com/thehorseshoefarm" target="_blank" rel="noopener">Instagram @thehorseshoefarm</a><a class="btn btn-ghost" href="https://www.facebook.com/thehorseshoefarm" target="_blank" rel="noopener">Facebook</a></div></div>
-  </div>
 </section>
 
 <section class="block" id="know">
@@ -429,6 +402,34 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
     </dl></div>
   </div>
 </section>
+
+<section class="block" id="farm">
+  <span class="eyebrow">Around The Farm</span>
+  <h2>What's here for your group</h2>
+  <p class="lead">Everything here comes with every stay. The <a href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">property map</a> shows where it all is.</p>
+  <div class="tools" style="margin:14px 0 18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="https://thehorseshoefarm.com/property-map" target="_blank" rel="noopener">See the property map</a><a class="btn btn-ghost" href="https://thehorseshoefarm.com/faq" target="_blank" rel="noopener">Frequently asked questions</a></div>
+  <div class="grid g3">
+    <div class="card"><b>The Pool House</b><div class="hint" style="margin:2px 0 8px">Sunrise to sunset</div><div style="font-size:14.5px">Saltwater mountain-view pool, open year round. Hot tub, sauna, steam room and cold plunge (18 and older). Covered patio and fire pit.</div></div>
+    <div class="card"><b>The Silo Cookhouse</b><div class="hint" style="margin:2px 0 8px">Breakfast 8:00 to 10:00 am · lunch until 2:00 pm · bar from noon</div><div style="font-size:14.5px">Breakfast is included with every stay. Your group's meals are on your schedule above.</div></div>
+    <div class="card"><b>The Farmhouse game room</b><div class="hint" style="margin:2px 0 8px">Opens at 9:00 am</div><div style="font-size:14.5px">Pool table, ping-pong, shuffleboard, board games, arts and crafts, and gear to borrow: balls, fishing rods and more.</div></div>
+    <div class="card"><b>The grounds</b><div class="hint" style="margin:2px 0 8px">Any time</div><div style="font-size:14.5px">Nature trails and bike paths, The Labyrinth, The Silo's meditation space, the Covered Bridge, the hammock corner, pickleball, and the nightly fire pit with s'mores by The Silo.</div></div>
+    <div class="card"><b>Water</b><div class="hint" style="margin:2px 0 8px">Swimming and fishing</div><div style="font-size:14.5px">The Watering Hole, a spring-fed pond for swimming and fishing, with a dock and a small beach. The Willow Pond is for fishing only. French Broad River views.</div></div>
+    <div class="card"><b>The working farm</b><div class="hint" style="margin:2px 0 8px">Visit any time</div><div style="font-size:14.5px">The Animal Barn: horses, goats, sheep, chickens, ducks and geese. Pick up animal snacks at the front desk, and stay out of the pastures. Guided tours can be arranged.</div></div>
+    <div class="card"><b>Self-guided walks</b><div class="hint" style="margin:2px 0 8px">Cards at check-in</div><div style="font-size:14.5px">The Ponder Wander, a four-stop meditative walk, and The Horse Shoe Hunt, a horseshoe scavenger hunt.</div></div>
+    <div class="card"><b>Front desk and gift shop</b><div class="hint" style="margin:2px 0 8px">The Welcome Barn, 8:00 am to 11:00 pm daily</div><div style="font-size:14.5px">Bike rentals, firewood, animal snacks, honey and farm goods.</div></div>
+    <div class="card"><b>Housekeeping</b><div class="hint" style="margin:2px 0 8px">Daily, 10:00 am to 4:00 pm</div><div style="font-size:14.5px">Groceries can be delivered by Instacart, DoorDash and Whole Foods. Give your home's exact address, not the general farm address.</div></div>
+  </div>
+</section>
+
+<section class="block" id="share">
+  <span class="eyebrow">Share your stay</span>
+  <h2>Photos, logos and social</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><b>Promoting your event</b><p style="font-size:15px;margin:10px 0 0">You're welcome to use any of The Horse Shoe Farm's photos or logos to promote your event. Copy them right from <a href="https://thehorseshoefarm.com" target="_blank" rel="noopener">our website</a> or <a href="https://thehorseshoefarm.com/gallery" target="_blank" rel="noopener">photo gallery</a>.</p><p style="font-size:15px;margin:10px 0 0">If there's a specific picture you'd like but can't copy, email a screenshot of it to <a href="mailto:sales@thehorseshoefarm.com">sales@thehorseshoefarm.com</a> and we'll send you the file.</p></div>
+    <div class="card"><b>Follow and tag us</b><p style="font-size:15px;margin:10px 0 12px">While you're here, share photos of The Farm with your group and tag us. We love seeing them.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-ghost" href="https://www.instagram.com/thehorseshoefarm" target="_blank" rel="noopener">Instagram @thehorseshoefarm</a><a class="btn btn-ghost" href="https://www.facebook.com/thehorseshoefarm" target="_blank" rel="noopener">Facebook</a></div></div>
+  </div>
+</section>
+
 
 </main>
 
@@ -942,9 +943,9 @@ function fillHomes(){var seen={},out=[];(S.rooms||[]).forEach(function(r){var m=
   $("#fp-wrap").hidden=!fp.length;$("#fp-links").innerHTML=fp.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://drive.google.com/file/d/"+m[1]+"/view'>"+esc(m[2])+" floor plan ↗</a>"}).join("")}
 function fillShare(){}
 /* ---------- Tabs (Nov 30) ---------- */
-var TABS={start:["start","checklist"],stay:["glance","schedule","weather","know"],guests:["email","guests","waivers","rooms"],group:["about","spa"],farm:["farm","share"]},TAB_OF={},CUR_TAB="start";
+var TABS={start:["start","checklist","email","about"],stay:["glance","schedule","spa","weather"],guests:["guests","waivers","rooms"],farm:["know","farm","share"]},TAB_OF={},CUR_TAB="start";
 Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id){TAB_OF[id]=t})});
-function showTab(t,target){if(!TABS[t])t="start";CUR_TAB=t;
+function showTab(t,target){if(!TABS[t])t="start";CUR_TAB=t;var hero=document.querySelector(".hero");if(hero)hero.classList.toggle("compact",t!=="start");
   Array.prototype.forEach.call(document.querySelectorAll("main section.block"),function(sec){sec.classList.toggle("tab-off",TAB_OF[sec.id]!==t)});
   Array.prototype.forEach.call(document.querySelectorAll("nav.tabs button"),function(b){b.setAttribute("aria-selected",b.dataset.tab===t?"true":"false")});
   if(target){target.scrollIntoView({behavior:"smooth",block:"start"})}else{var m=document.querySelector("main");var y=m.getBoundingClientRect().top+window.pageYOffset-140;if(window.pageYOffset>y)window.scrollTo({top:y,behavior:"smooth"})}}
