@@ -356,6 +356,14 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   </div>
 </section>
 
+<section class="block" id="rooms">
+  <span class="eyebrow">Who stays where</span>
+  <h2>Your rooms</h2>
+  <p class="lead">Choose a room for each guest when you add or edit them. Our Guest Services team sets up your reservations from this list.</p>
+  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos, details and floor plans to help you decide who stays where</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div><div id="fp-wrap" hidden style="margin-top:14px"><div class="hint" style="margin-bottom:8px">Floor plans (PDF) to help you place guests · <a href="https://drive.google.com/file/d/14YY-pqCQx_0PcS42nDVr7Emb5Ec3vxwY/view" target="_blank" rel="noopener">all homes in one PDF</a></div><div id="fp-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div></div>
+  <div class="homes-board" id="rooms-board"></div>
+</section>
+
 <section class="block" id="waivers" hidden>
   <span class="eyebrow">Before you arrive</span>
   <h2>Guest waivers</h2>
@@ -370,14 +378,6 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
     </div>
     <div class="card"><h3 style="font-size:18px;margin-bottom:8px">Still to sign</h3><div id="waiver-todo" style="font-size:14.5px;color:var(--ink-2)"></div><p class="hint" style="margin-top:10px">As guests sign, we check them off here. Ask each guest to use the same name you entered on your guest list.</p></div>
   </div>
-</section>
-
-<section class="block" id="rooms">
-  <span class="eyebrow">Who stays where</span>
-  <h2>Your rooms</h2>
-  <p class="lead">Choose a room for each guest when you add or edit them. Our Guest Services team sets up your reservations from this list.</p>
-  <div class="card" id="homes-card" hidden style="margin-bottom:18px"><b>Your homes</b><div class="hint" style="margin:4px 0 10px">Photos, details and floor plans to help you decide who stays where</div><div id="home-links" style="display:flex;gap:10px;flex-wrap:wrap"></div><div id="fp-wrap" hidden style="margin-top:14px"><div class="hint" style="margin-bottom:8px">Floor plans (PDF) to help you place guests · <a href="https://drive.google.com/file/d/14YY-pqCQx_0PcS42nDVr7Emb5Ec3vxwY/view" target="_blank" rel="noopener">all homes in one PDF</a></div><div id="fp-links" style="display:flex;gap:10px;flex-wrap:wrap"></div></div></div>
-  <div class="homes-board" id="rooms-board"></div>
 </section>
 
 <section class="block" id="know">
@@ -943,7 +943,7 @@ function fillHomes(){var seen={},out=[];(S.rooms||[]).forEach(function(r){var m=
   $("#fp-wrap").hidden=!fp.length;$("#fp-links").innerHTML=fp.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://drive.google.com/file/d/"+m[1]+"/view'>"+esc(m[2])+" floor plan ↗</a>"}).join("")}
 function fillShare(){}
 /* ---------- Tabs (Nov 30) ---------- */
-var TABS={start:["start","checklist","email","about"],stay:["glance","schedule","spa","weather"],guests:["guests","waivers","rooms"],farm:["know","farm","share"]},TAB_OF={},CUR_TAB="start";
+var TABS={start:["start","checklist","email","about"],stay:["glance","schedule","spa","weather"],guests:["guests","rooms","waivers"],farm:["know","farm","share"]},TAB_OF={},CUR_TAB="start";
 Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id){TAB_OF[id]=t})});
 function showTab(t,target){if(!TABS[t])t="start";CUR_TAB=t;var hero=document.querySelector(".hero");if(hero)hero.classList.toggle("compact",t!=="start");
   Array.prototype.forEach.call(document.querySelectorAll("main section.block"),function(sec){sec.classList.toggle("tab-off",TAB_OF[sec.id]!==t)});
