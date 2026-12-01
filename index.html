@@ -307,24 +307,12 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <div class="card" id="sched"></div>
 </section>
 
-<section class="block" id="spa">
-  <div class="spa">
-    <div>
-      <div class="eyebrow">The Stable Spa</div>
-      <h2>Add a spa credit for your group</h2>
-      <p>The treatment begins before you reach the spa. It's in the mountain air, the open fields, the quiet rhythm of The Farm.</p>
-      <p>Many groups give each guest a spa credit. Everyone chooses the treatment that suits them, and we take care of the rest. Choose an amount and we'll follow up with the details.</p>
-    </div>
-    <div>
-      <div class="credits" role="group" aria-label="Spa credit per guest">
-        <button class="credit" data-credit="75" aria-pressed="false"><div class="amt">$75</div><div class="per">Per guest</div></button>
-        <button class="credit" data-credit="100" aria-pressed="false"><div class="amt">$100</div><div class="per">Per guest</div></button>
-        <button class="credit" data-credit="150" aria-pressed="false"><div class="amt">$150</div><div class="per">Per guest</div></button>
-        <button class="credit" data-credit="200" aria-pressed="false"><div class="amt">$200</div><div class="per">Per guest</div></button>
-      </div>
-      <div style="margin-top:14px"><a class="btn btn-cream" id="spa-ask" style="width:100%" href="mailto:sales@thehorseshoefarm.com">Ask us about a spa credit</a></div>
-    </div>
-  </div>
+<section class="block" id="addons">
+  <span class="eyebrow">Make it yours</span>
+  <h2>Add to your stay</h2>
+  <p class="lead">Spa time, a private class, a welcome gift waiting in every room. Ask for anything below. Your event team confirms availability and pricing with you before anything is booked or charged.</p>
+  <div class="grid g2" id="ao-menu" style="margin-top:18px"><div class="card"><span class="hint">Loading the options…</span></div></div>
+  <div class="card" id="ao-mine" style="margin-top:18px" hidden><b>Your requests</b><div id="ao-list" style="margin-top:10px"></div></div>
 </section>
 
 <section class="block" id="weather">
@@ -483,6 +471,18 @@ pre.q{white-space:pre-wrap;font:500 14px/1.55 var(--sans);background:#FAF7EF;bor
   <div class="m-f"><span class="err" id="sheet-msg" style="color:var(--ink-2)"></span><button type="button" class="btn btn-ghost" id="sheet-cancel">Close</button><button type="button" class="btn btn-navy" id="sheet-save">Save changes</button></div>
 </dialog>
 
+<dialog class="m" id="aodlg">
+  <form method="dialog" id="ao-form">
+    <div class="m-h"><h3 id="ao-title">Request an add-on</h3><button type="button" class="linkbtn" data-aoclose>Close</button></div>
+    <div class="m-b"><p class="hint" id="ao-desc" style="margin:0 0 14px"></p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px">
+      <label class="l">Which day<select name="date" id="ao-date"></select></label>
+      <label class="l">How many guests<input name="count" type="number" min="1" max="500" id="ao-count"></label>
+      <label class="l" style="grid-column:1/-1">Anything we should know<textarea name="notes" maxlength="300" placeholder="Preferred time, who it's for, a surprise to keep quiet"></textarea></label>
+    </div></div>
+    <div class="m-f"><span class="err" id="ao-err"></span><button type="button" class="btn btn-ghost" data-aoclose>Cancel</button><button class="btn btn-navy" id="ao-send">Send request</button></div>
+  </form>
+</dialog>
+
 <dialog class="m" id="dietdlg">
   <div class="m-h"><h3 id="diet-title">Dietary needs</h3></div>
   <div class="m-b"><div id="diet-pop"></div></div>
@@ -562,7 +562,6 @@ function fill(){
     return "<div class='day'><div class='datebadge'><div class='dw'>"+DOW[dt.getDay()].slice(0,3)+"</div><div class='dy'>"+dt.getDate()+"</div><div class='mo'>"+MON[dt.getMonth()]+"</div></div><div>"+
       (d.items||[]).map(function(i){return "<div class='ev'><div class='t'>"+esc(i[0])+"</div><div><div class='n'>"+esc(i[1])+"</div><div class='d'>"+esc(i[2]||"")+"</div></div></div>"}).join("")+"</div></div>"}).join("");
   if(C.owner)$("#owner").textContent=C.owner;
-  $("#spa-ask").href="mailto:sales@thehorseshoefarm.com?subject="+encodeURIComponent("Spa credit for "+C.group);
 }
 
 /* ---------- Guest list (live from The Farm's manifest sheet) ---------- */
@@ -612,7 +611,7 @@ function render(){
       "<td style='white-space:nowrap;text-align:right'>"+(G.open?"<button class='linkbtn' data-edit='"+esc(g.id)+"'>Edit</button><button class='linkbtn danger' data-del='"+esc(g.id)+"'>Remove</button>":"")+"</td></tr>"}).join("")
     :"<tr><td colspan='5' class='empty'>No guests yet. Add your first guest to get started.</td></tr>";
   var homes=[];S.rooms.forEach(function(r){if(homes.indexOf(r.Home)<0)homes.push(r.Home)});
-  fillNotes();fillWaivers();fillFlow();fillEmail();fillChecklist();fillTS();fillHomes();fillShare();fillWeather();fillEmail2();
+  fillNotes();fillWaivers();fillFlow();fillAddons();fillEmail();fillChecklist();fillTS();fillHomes();fillShare();fillWeather();fillEmail2();
   $("#rooms-board").innerHTML=homes.map(function(h){return "<div class='card home'><h3>"+esc(h)+"</h3>"+S.rooms.filter(function(r){return r.Home===h}).map(function(r){
     var gs=S.guests.filter(function(g){return g.Home===h&&g.Room===r.Room});
     return "<div class='rm'><div><b>"+esc(r.Room)+"</b><div style='font-size:12.5px;color:var(--ink-3)'>"+esc(r.Beds)+" · sleeps "+esc(r.Sleeps)+"</div></div><div class='who'>"+(gs.length?gs.map(function(g){return esc(g["First name"]+" "+g["Last name"])}).join("<br>"):"<span class='open'>Open</span>")+"</div></div>"}).join("")+"</div>"}).join("");
@@ -666,11 +665,28 @@ var whoDlg=$("#who"),whoNext=null;
 function openWho(next){whoNext=next;$("#who-name").value=who();whoDlg.showModal()}
 $("#who-form").addEventListener("submit",function(e){e.preventDefault();var n=$("#who-name").value.trim();if(!n)return;try{sessionStorage.setItem("thsf-who",n)}catch(x){}whoDlg.close();if(whoNext)whoNext()});
 
-/* ---------- Spa credit ---------- */
-document.querySelectorAll(".credit").forEach(function(c){c.addEventListener("click",function(){
-  document.querySelectorAll(".credit").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false")});
-  $("#spa-ask").href="mailto:sales@thehorseshoefarm.com?subject="+encodeURIComponent("Spa credit for "+(C?C.group:"our group"))+"&body="+encodeURIComponent("We'd like to learn more about a $"+c.dataset.credit+" spa credit per guest.");
-})});
+/* ---------- Add to your stay (add-on requests, Dec 1) ---------- */
+var aoDlg=$("#aodlg"),AO_CUR=null;
+aoDlg.querySelectorAll("[data-aoclose]").forEach(function(b){b.addEventListener("click",function(){aoDlg.close()})});
+function stayDays(){var out=[],d=pd(C.arrive),e=pd(C.depart||C.arrive);if(!d)return out;while(d<=e){out.push(d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2));d.setDate(d.getDate()+1)}return out}
+function fillAddons(){var M=(S&&S.menu)||[],R=(S&&S.requests)||[];
+  var cats=[];M.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat)});
+  $("#ao-menu").innerHTML=M.length?cats.map(function(c){return "<div class='card'><div class='eyebrow' style='margin-bottom:10px'>"+esc(c)+"</div>"+M.filter(function(m){return m.cat===c}).map(function(m){
+    return "<div style='display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)'><div><b>"+esc(m.option)+"</b>"+(m.desc?"<div class='hint' style='margin-top:3px'>"+esc(m.desc)+"</div>":"")+(m.price||m.option.indexOf("$")<0?"<div class='hint' style='margin-top:3px'>"+esc(m.price?m.price+(m.unit?" "+m.unit:"")+" · plus tax and service charge":"Price on request")+"</div>":"")+"</div><button class='btn btn-ghost' style='padding:9px 14px;flex:none' data-ao='"+esc(m.id)+"'>Ask</button></div>"}).join("")+"</div>"}).join("")
+    :"<div class='card'><span class='hint'>Ask your event team about spa time, classes and welcome gifts: (828) 393-3034, ext 4, or sales@thehorseshoefarm.com.</span></div>";
+  $("#ao-mine").hidden=!R.length;
+  $("#ao-list").innerHTML=R.map(function(r){return "<div style='display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)'><div><b>"+esc(r.option)+"</b><div class='hint'>"+esc([r.date?nice(r.date):"Any day",r.count?r.count+" guests":"",r.notes].filter(Boolean).join(" · "))+"</div></div><span class='chip "+(r.status==="Booked"?"ok":"warn")+"' style='flex:none'>"+esc(r.status==="Booked"?"Booked":r.status==="Confirmed"?"Confirmed":"Requested")+"</span></div>"}).join("");
+  document.querySelectorAll("[data-ao]").forEach(function(b){b.onclick=function(){openAo(b.getAttribute("data-ao"))}})}
+function openAo(id){var m=((S&&S.menu)||[]).filter(function(x){return x.id===id})[0];if(!m)return;AO_CUR=m;
+  $("#ao-title").textContent=m.option;$("#ao-desc").textContent=(m.desc?m.desc+" ":"")+"Your event team confirms availability and pricing before anything is booked.";$("#ao-err").textContent="";
+  $("#ao-date").innerHTML="<option value=''>Any day</option>"+stayDays().map(function(d){return "<option value='"+d+"'>"+esc(nice(d))+"</option>"}).join("");
+  $("#ao-count").value=C.expected||"";$("#ao-form").reset&&($("#ao-form").notes.value="");aoDlg.showModal()}
+$("#ao-form").addEventListener("submit",function(e){e.preventDefault();if(!AO_CUR)return;
+  var send=function(){var f=$("#ao-form"),btn=$("#ao-send");btn.disabled=true;btn.textContent="Sending…";
+    api("POST",{key:C.key,action:"addon",by:who(),addon:{id:AO_CUR.id,cat:AO_CUR.cat,option:AO_CUR.option,date:f.date.value,count:f.count.value,notes:f.notes.value}}).then(function(d){
+      btn.disabled=false;btn.textContent="Send request";if(!d||!d.ok){$("#ao-err").textContent="We couldn't send that. Try again, or call us at (828) 393-3034, ext 4.";return}
+      S=d;aoDlg.close();fillAddons();status("Thank you. Your event team will confirm availability and pricing with you.")}).catch(function(){btn.disabled=false;btn.textContent="Send request";$("#ao-err").textContent="We couldn't send that. Try again in a moment."})};
+  if(!who())openWho(send);else send()});
 
 /* ---------- Dietary needs: a checklist plus a details box ---------- */
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -950,7 +966,7 @@ function fillHomes(){var seen={},out=[];(S.rooms||[]).forEach(function(r){var m=
   $("#fp-wrap").hidden=!fp.length;$("#fp-links").innerHTML=fp.map(function(m){return "<a class='btn btn-ghost' target='_blank' rel='noopener' href='https://drive.google.com/file/d/"+m[1]+"/view'>"+esc(m[2])+" floor plan ↗</a>"}).join("")}
 function fillShare(){}
 /* ---------- Tabs (Nov 30) ---------- */
-var TABS={start:["start","checklist","email","about"],stay:["glance","schedule","spa","weather"],guests:["guests","rooms","waivers"],farm:["know","farm","share"]},TAB_OF={},CUR_TAB="start";
+var TABS={start:["start","checklist","email","about"],stay:["glance","schedule","addons","weather"],guests:["guests","rooms","waivers"],farm:["know","farm","share"]},TAB_OF={},CUR_TAB="start";
 Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id){TAB_OF[id]=t})});
 function showTab(t,target){if(!TABS[t])t="start";CUR_TAB=t;var hero=document.querySelector(".hero");if(hero)hero.classList.toggle("compact",t!=="start");
   Array.prototype.forEach.call(document.querySelectorAll("main section.block"),function(sec){sec.classList.toggle("tab-off",TAB_OF[sec.id]!==t)});
