@@ -581,7 +581,7 @@ function start(){
   fill();
   if(PREVIEW){$("#preview-bar").hidden=false;S={ok:true,group:{name:C.group,expected:C.expected,eventOwner:C.owner,closes:C.closes,open:true,waiverLink:"https://app.waiversign.com/ (sample link)"},rooms:C.previewRooms||[],guests:[]};render();return}
   status("Loading your guest list…");
-  api("GET").then(function(d){if(!d||!d.ok)throw d;S=d;if(C.live&&applyLive(d.live))fill();status("");render()})
+  api("GET").then(function(d){if(!d||!d.ok)throw d;S=d;if((C.live||d.fromDashboard)&&applyLive(d.live))fill();status("");render()})
   .catch(function(){status("We couldn't load your guest list just now. Refresh the page in a moment, or call us at (828) 393-3034, ext 4.","closed")});
 }
 /* Dashboard-created portals (C.live) take dates and schedule from Tripleseat through the web app, so changes in Tripleseat show here without rebuilding the page. */
