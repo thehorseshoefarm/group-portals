@@ -582,9 +582,14 @@ function start(){
   fill();
   if(PREVIEW){$("#preview-bar").hidden=false;S={ok:true,group:{name:C.group,expected:C.expected,eventOwner:C.owner,closes:C.closes,open:true,waiverLink:"https://app.waiversign.com/ (sample link)"},rooms:C.previewRooms||[],guests:[]};render();return}
   status("Loading your guest list…");
-  api("GET").then(function(d){if(!d||!d.ok)throw d;S=d;status("");render()})
+  api("GET").then(function(d){if(!d||!d.ok)throw d;S=d;if(C.live&&applyLive(d.live))fill();status("");render()})
   .catch(function(){status("We couldn't load your guest list just now. Refresh the page in a moment, or call us at (828) 393-3034, ext 4.","closed")});
 }
+/* Dashboard-created portals (C.live) take dates and schedule from Tripleseat through the web app, so changes in Tripleseat show here without rebuilding the page. */
+function applyLive(L){if(!L||!L.arrive)return false;var ch=false;
+  ["arrive","depart","datesLine","nightsLine"].forEach(function(k){if(L[k]&&L[k]!==C[k]){C[k]=L[k];ch=true}});
+  if(L.schedule&&L.schedule.length&&JSON.stringify(L.schedule)!==JSON.stringify(C.schedule)){C.schedule=L.schedule;ch=true}
+  if(L.meals&&L.meals.length)C.meals=L.meals;return ch}
 function occ(home,room,except){return S.guests.filter(function(g){return g.Home===home&&g.Room===room&&g.id!==except}).length}
 function pct(a,b){return b?Math.min(100,Math.round(a/b*100)):0}
 function render(){
