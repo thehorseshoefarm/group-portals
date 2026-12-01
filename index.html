@@ -527,9 +527,10 @@ function decrypt(box,pw){
   .then(function(buf){return JSON.parse(new TextDecoder().decode(buf))});
 }
 var BOX=null;
+var PORTAL_API="https://script.google.com/macros/s/AKfycbx_QO7508P7wcup4LqmtKBFHHuQjo4Do5MxPXYpQZmIhjfH4bKORObuUSyOKb0uIS7ntw/exec";
 function fetchBox(){
   if(!GID)return Promise.reject("nogroup");
-  return fetch("groups/"+GID+".json",{cache:"no-store"}).then(function(r){if(!r.ok)throw "nogroup";return r.json()});
+  return fetch("groups/"+GID+".json",{cache:"no-store"}).then(function(r){if(r.ok)return r.json();return fetch(PORTAL_API+"?portal="+encodeURIComponent(GID),{cache:"no-store"}).then(function(r2){return r2.json()}).then(function(d){if(!d||!d.ok||!d.page)throw "nogroup";return d.page})});
 }
 function unlock(pw,remember){
   return decrypt(BOX,pw).then(function(cfg){
