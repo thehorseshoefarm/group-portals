@@ -1065,6 +1065,7 @@ var TYPE_TABS={
 var TYPE_SECTIONS={start:["start","wtimeline","checklist","about"],stay:["glance","schedule","wellspace","weather"],guests:["email","guests","rooms","waivers"],
   meals:["mealsec"],setup:["setupsec"],team:["teamsec"],addons:["spasec","addons"],pay:["paysec"],farm:["whodoes","know","farm","share"]};
 var HERO={corporate:"assets/hero-corporate.jpg",wellness:"assets/hero-wellness.jpg",wedding:"assets/hero-wedding.jpg",family:"assets/hero-family.jpg"};
+var SEC={};function on(k){return SEC[k]!==false}// sections switched on or off from the dashboard (System settings › Portal sections, or per group)
 var X={};// the organizer's saved by-type answers, from the web app (S.extra)
 function typeOf(){var t=String((C&&C.type)||(S&&S.type)||(S&&S.live&&S.live.type)||"").toLowerCase();return TT[t]?t:""}
 function stc(c,t){return "<span class='st "+c+"'>"+esc(t)+"</span>"}
@@ -1075,15 +1076,17 @@ function saveX(action,data,msgEl){var m=typeof msgEl==="string"?$(msgEl):msgEl;i
   .catch(function(e){if(m)m.textContent=(e&&e.error==="bad_request")?"This part opens soon. Please email your event team for now.":(e&&e.error==="card_number")?"Please don't enter card numbers here. Your event team sets up any card with you.":(e&&/^file_/.test(e.error||""))?"That file can't be uploaded: use a PDF, Word, Excel or image file under 8 MB.":"That didn't save. Try again in a moment, or call (828) 393-3034, ext 4.";throw e})}
 
 /* Tabs: swap the four-tab set for the one that fits the group */
-function applyType(){var t=typeOf();if(!t||t===TYPE)return !!TYPE;TYPE=t;document.body.classList.add("t-"+t);
+var TAB_NEEDS={meals:["meals"],setup:["setup"],team:["team"],addons:["spa","addons"],pay:["pay","billing"]};
+function applyType(){var t=typeOf();SEC=(S&&S.sections)||{};if(!t||t===TYPE)return !!TYPE;TYPE=t;document.body.classList.add("t-"+t);
   Object.keys(TABS).forEach(function(k){delete TABS[k]});Object.keys(TAB_OF).forEach(function(k){delete TAB_OF[k]});
-  TYPE_TABS[t].forEach(function(x){TABS[x[0]]=TYPE_SECTIONS[x[0]].slice()});
+  var tabs=TYPE_TABS[t].filter(function(x){var n=TAB_NEEDS[x[0]];return !n||n.some(on)});
+  tabs.forEach(function(x){TABS[x[0]]=TYPE_SECTIONS[x[0]].slice()});
   Object.keys(TABS).forEach(function(k){TABS[k].forEach(function(id){TAB_OF[id]=k})});
-  $("nav.tabs").innerHTML=TYPE_TABS[t].map(function(x){return "<button role='tab' data-tab='"+x[0]+"' aria-selected='false'>"+esc(x[1])+"</button>"}).join("");
+  $("nav.tabs").innerHTML=tabs.map(function(x){return "<button role='tab' data-tab='"+x[0]+"' aria-selected='false'>"+esc(x[1])+"</button>"}).join("");
   var h=document.querySelector(".hero");if(h&&HERO[t]){h.classList.add("photo");h.style.backgroundImage="linear-gradient(rgba(39,37,95,.55),rgba(39,37,95,.7)),url("+HERO[t]+")"}
   ["wtimeline","wellspace","mealsec","setupsec","teamsec","spasec","paysec","whodoes"].forEach(function(id){if(!document.getElementById(id)){var s=document.createElement("section");s.className="block";s.id=id;s.hidden=true;document.querySelector("main").appendChild(s)}});
   // keep sections in tab order on the page
-  var main=document.querySelector("main");TYPE_TABS[t].forEach(function(x){TABS[x[0]].forEach(function(id){var el=document.getElementById(id);if(el)main.appendChild(el)})});
+  var main=document.querySelector("main");tabs.forEach(function(x){TABS[x[0]].forEach(function(id){var el=document.getElementById(id);if(el)main.appendChild(el)})});
   var lead=document.querySelector("#start .lead");if(lead)lead.textContent="Everything for your stay lives on these pages. Work through each item in any order and come back as often as you like. Your event team at The Farm sees every change as you make it.";
   showTab(CUR_TAB in TABS?CUR_TAB:"start");return true}
 
@@ -1097,7 +1100,7 @@ function fillAboutType(){var a=$("#about");if(!a)return;var h=a.querySelector("h
   if(l)l.textContent="Anything you share here goes to the Horse Shoe Farm team taking care of your group, so everyone from the kitchen to Guest Services knows what matters to you."}
 
 /* Checklist with the standard due dates (Atlas, Dec 7). Dates set in the booking or contract win. */
-function fillChecklistType(){var G=S.group,A=C.arrive;if(!A)return;if(TYPE==="wedding"){$("#checklist").hidden=true;return}var gs=S.guests,exp=G.expected||C.expected||gs.length||0,n=gs.length;
+function fillChecklistType(){var G=S.group,A=C.arrive;if(!A)return;if(TYPE==="wedding"&&on("timeline")){$("#checklist").hidden=true;return}$("#checklist").hidden=false;var gs=S.guests,exp=G.expected||C.expected||gs.length||0,n=gs.length;
   var all=function(f){return exp>0&&n>=exp&&gs.every(f)};var today=new Date();today.setHours(0,0,0,0);var P=(S.payments||[]);
   var paid=function(re){var p=P.find(function(x){return re.test(x.label||"")});return p?/paid/i.test(p.status||""):undefined};
   var due=function(re,def){var p=P.find(function(x){return re.test(x.label||"")});return (p&&p.due)||def};
@@ -1109,9 +1112,10 @@ function fillChecklistType(){var G=S.group,A=C.arrive;if(!A)return;if(TYPE==="we
     {d:due(/final|25/i,addD(A,-30)),t:"Final payment (25%)",s:"Your remaining balance.",done:paid(/final/i),tab:"pay"},
     {d:G.closes||addD(A,-21),t:"Guest list and rooming",s:"Everyone staying, placed in their rooms. Your guest list closes on this date.",done:all(function(g){return g["First name"]&&g["Last name"]&&g.Email&&g.Room}),tab:"guests"},
     {d:addD(A,-7),t:"Arrival plans",s:"About when each guest will arrive.",done:all(function(g){return g["Arrival time"]}),tab:"guests"}];
+  if(!on("meals"))items=items.filter(function(x){return x.t!=="Menu choices"});if(!on("pay"))items=items.filter(function(x){return !/payment/i.test(x.t)});
   if(G.waiverLink)items.push({d:addD(A,-7),t:"Waivers signed",s:"Everyone staying on The Farm signs before arrival.",done:all(function(g){return g.waiver}),tab:"guests"});
-  var B=X.billing||{};if(B.choice==="one"||B.choice==="mix")items.push({d:addD(A,-14),t:"Card on file for rooms",s:"Your event team sets up the card with you.",done:!!B.cardDone,tab:"pay"});
-  if(TYPE==="corporate")items.push({d:addD(A,-30),t:"Event setup",s:"Layouts, AV and anything for your meeting space.",done:X.setup&&X.setup.sent?true:undefined,tab:"setup",soft:1});
+  var B=X.billing||{};if(on("billing")&&(B.choice==="one"||B.choice==="mix"))items.push({d:addD(A,-14),t:"Card on file for rooms",s:"Your event team sets up the card with you.",done:!!B.cardDone,tab:"pay"});
+  if(TYPE==="corporate"&&on("setup"))items.push({d:addD(A,-30),t:"Event setup",s:"Layouts, AV and anything for your meeting space.",done:X.setup&&X.setup.sent?true:undefined,tab:"setup",soft:1});
   items=items.filter(function(x){return x.d});items.sort(function(a,b){return a.d.localeCompare(b.d)});
   $("#cl").innerHTML=items.map(function(x,i){var past=pd(x.d)<today;
     var chip=x.done?stc("ok","Done"):past&&x.done===false?stc("due","Past due"):(pd(x.d)-today)/864e5<=21?stc("due","Due soon"):stc("up","Upcoming");
@@ -1128,7 +1132,7 @@ var WTL=[["It's official",0,"When you sign","Your contract is signed, your depos
  ["The last details",-14,"14 days before","Your planner's run of show, and one last look together.",[["Day-of timeline","Upload your planner's final run of show.","team"]]],
  ["Almost time",-7,"7 days before","Waivers in, bags packed.",[["Guest waivers","Every guest staying on The Farm has signed.","guests"]]],
  ["The morning after",1,"The day after","Slow breakfast, happy goodbyes.",[["Pack up","Collect all décor and personal items. Cars left overnight move by 9:00 am.","farm"]]]];
-function fillWedTimeline(){var s=$("#wtimeline");if(TYPE!=="wedding"){s.hidden=true;return}s.hidden=false;var A=C.arrive,today=new Date();today.setHours(0,0,0,0);
+function fillWedTimeline(){var s=$("#wtimeline");if(TYPE!=="wedding"||!on("timeline")){s.hidden=true;return}s.hidden=false;var A=C.arrive,today=new Date();today.setHours(0,0,0,0);
   var wd=(S.live&&S.live.weddingDate)||A;var days=Math.round((pd(wd)-today)/864e5);
   var cur=WTL.findIndex(function(m){return m[1]===0?false:pd(addD(wd,m[1]))>=today});if(cur<0)cur=WTL.length-1;
   var body="<div class='wcount'><div><div class='wbig'>"+(days>0?"<b>"+days+"</b> days until you say “I do”":days===0?"<b>Today</b> is the day":"Thank you for celebrating with us")+"</div><p>"+esc(nice(wd,true))+"</p></div></div><ol class='wpath'>"+
@@ -1138,7 +1142,7 @@ function fillWedTimeline(){var s=$("#wtimeline");if(TYPE!=="wedding"){s.hidden=t
   sec("wtimeline","Start here","Your road to “I do”","A gentle guide from the day you booked to the morning after. Your next chapter is open; tap any other to peek ahead.",body)}
 
 /* Your stay: wellness space */
-function fillWellSpace(){var s=$("#wellspace");if(TYPE!=="wellness"){s.hidden=true;return}s.hidden=false;var W=X.setup||{};
+function fillWellSpace(){var s=$("#wellspace");if(TYPE!=="wellness"||!on("wellspace")){s.hidden=true;return}s.hidden=false;var W=X.setup||{};
   var sess=[];(C.schedule||[]).forEach(function(d){(d.items||[]).forEach(function(it){if(/sanctuary|sunset barn/i.test(it[2]||""))sess.push([d.date,it])})});
   sec("wellspace","Your wellness space","Where your sessions happen","Your sessions and their space come from your booking.",
     "<div class='card'>"+(sess.length?"<table class='tb stack'><thead><tr><th>Day</th><th>Session</th><th>Space</th></tr></thead><tbody>"+sess.map(function(x){return "<tr><td data-l='Day'>"+esc(nice(x[0]))+"</td><td data-l='Session'>"+esc(x[1][0]+" · "+x[1][1])+"</td><td data-l='Space'>"+esc(x[1][2])+"</td></tr>"}).join("")+"</tbody></table>":"<p class='hint'>Your sessions show here once they're on your booking.</p>")+
@@ -1147,7 +1151,7 @@ function fillWellSpace(){var s=$("#wellspace");if(TYPE!=="wellness"){s.hidden=tr
 
 /* Meals: only the meals booked for the group. Menu picks open once The Farm's menus are rebuilt; until then each meal takes notes. */
 function mealList(){var out=[];(C.schedule||[]).forEach(function(d){(d.items||[]).forEach(function(it){if(/breakfast|brunch|lunch|dinner|cocktail|reception|bar\b|snack|break\b/i.test(it[1]||""))out.push({id:d.date+"|"+(it[0]||"")+"|"+it[1],date:d.date,time:it[0],name:it[1],space:it[2]})})});return out}
-function fillMeals(){var M=X.meals||{},notes=M.notes||{};var ms=mealList();
+function fillMeals(){if(!on("meals")){$("#mealsec").hidden=true;return}var M=X.meals||{},notes=M.notes||{};var ms=mealList();
   var body="<div class='card'><h3>How it works</h3><ol class='steps'><li><b>Tell us</b><br>Add notes for any meal: favorites, an extra dessert, a special request.</li><li><b>We update your booking</b><br>Your event team adds it to your booking and updates your pricing.</li><li><b>Confirmed</b><br>Your final menu is on your event documents in your Tripleseat portal.</li></ol><p class='hint' style='margin-top:10px'>Choosing each menu right on this page is coming soon. For now, your event team walks through menus with you.</p></div>"+
    (ms.length?ms.map(function(m,i){var n=notes[m.id]||{};return "<details class='card mfold' style='margin-top:14px'"+(i===0?" open":"")+"><summary><div><div class='k'>"+esc(nice(m.date)+(m.time?" · "+m.time:""))+"</div><h3>"+esc(m.name)+"</h3>"+(m.space?"<div class='hint'>"+esc(m.space)+"</div>":"")+"</div>"+(n.text?stc("up","With our team"):stc("due","Add notes"))+"</summary><label class='l' style='margin-top:10px'>Add something<textarea data-meal='"+esc(m.id)+"' maxlength='800' placeholder='An extra dessert, a special request, anything else for this meal'>"+esc(n.text||"")+"</textarea></label></details>"}).join("")
      :"<div class='card' style='margin-top:14px'><p class='hint'>Your meals show here once they're on your booking.</p></div>")+
@@ -1160,7 +1164,7 @@ function fillMeals(){var M=X.meals||{},notes=M.notes||{};var ms=mealList();
 
 /* Corporate: event setup */
 var LAYOUTS=["","U-shape","Boardroom","Classroom","Rounds","Theater","Lounge"],AVS=["Projector and screen","Flip charts","Microphone","Speaker for music"];
-function fillSetup(){var s=$("#setupsec");if(TYPE!=="corporate"){s.hidden=true;return}s.hidden=false;var E=X.setup||{},L=E.layouts||{};
+function fillSetup(){var s=$("#setupsec");if(TYPE!=="corporate"||!on("setup")){s.hidden=true;return}s.hidden=false;var E=X.setup||{},L=E.layouts||{};
   var sess=[];(C.schedule||[]).forEach(function(d){(d.items||[]).forEach(function(it){if(it[2]&&!/breakfast|brunch|lunch|dinner|cocktail|bar\b|arriv|check-?in|check-?out|depart/i.test(it[1]||""))sess.push({id:d.date+"|"+(it[0]||"")+"|"+it[1],date:d.date,it:it})})});
   sec("setupsec","Event setup","How you'd like your space set up","Choose a layout for each session and tell us what you need in the room. Your event team confirms everything before you arrive.",
    "<div class='card'><h3>Layout for each session</h3>"+(sess.length?"<table class='tb stack'><thead><tr><th>Session</th><th>Space</th><th>Layout</th></tr></thead><tbody>"+sess.map(function(x){return "<tr><td data-l='Session'>"+esc(nice(x.date)+" · "+(x.it[0]?x.it[0]+" · ":"")+x.it[1])+"</td><td data-l='Space'>"+esc(x.it[2]||"From your booking")+"</td><td data-l='Layout'><select data-layout='"+esc(x.id)+"'>"+LAYOUTS.map(function(o){return "<option"+(L[x.id]===o?" selected":"")+" value='"+esc(o)+"'>"+esc(o||"Choose")+"</option>"}).join("")+"</select></td></tr>"}).join("")+"</tbody></table>":"<p class='hint'>Your meeting sessions show here once they're on your booking.</p>")+"<p class='hint'>Sessions and spaces come from your schedule.</p></div>"+
@@ -1180,7 +1184,7 @@ function sendUpload(input){var f=input.files&&input.files[0];if(!f)return;var ki
 
 /* Wedding: planner & vendors */
 var ROLES=["Planner","Photographer","Videographer","Florist","DJ","Band","Officiant","Hair & makeup","Rentals","Cake","Transportation","Other"];
-function fillTeam(){var s=$("#teamsec");if(TYPE!=="wedding"){s.hidden=true;return}s.hidden=false;var V=X.vendors||{},rows=(V.list||[]).slice();while(rows.length<3)rows.push({});
+function fillTeam(){var s=$("#teamsec");if(TYPE!=="wedding"||!on("team")){s.hidden=true;return}s.hidden=false;var V=X.vendors||{},rows=(V.list||[]).slice();while(rows.length<3)rows.push({});
   var hasCert=function(i){return (X.uploads||[]).some(function(u){return u.kind==="vendor-insurance"&&String(u.row)===String(i)})};
   sec("teamsec","Planner & vendors","Everyone working on your day","Start with your planner's full plan for the weekend. Our team reads it and fills in the details below with you.",
    "<p class='hint' style='margin:-6px 0 14px'>How your planner, our team and The Farm work together: <button class='linkbtn' data-go='farm'>see Good to know</button></p>"+
@@ -1192,12 +1196,12 @@ function fillTeam(){var s=$("#teamsec");if(TYPE!=="wedding"){s.hidden=true;retur
    "</tbody></table></div><div style='display:flex;gap:10px;align-items:center;margin-top:10px'><button class='linkbtn' id='v-more'>Add a vendor</button><span class='hint' id='v-msg' style='margin-left:auto'></span><button class='btn btn-navy' id='v-save'>Save vendors</button></div></div>")}
 
 /* Add-ons: spa credit first */
-function fillSpa(){var A=X.spa||{};
+function fillSpa(){if(!on("spa")){$("#spasec").hidden=true;return}var A=X.spa||{};
   sec("spasec","Add-ons","Spa credit for each guest","Give every guest a credit at The Stable Spa to use on any treatment.",
    "<div class='card'><p><b>$100 or $150 is the most popular amount groups offer.</b> Guests book their own treatments with The Stable Spa during their free time, so there's nothing for you to schedule. You're only charged for the credit your guests actually use.</p><div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center'><label class='k' for='spa-amt'>Amount per guest</label><span style='display:inline-flex;align-items:center;border:1px solid var(--line,#ddd);border-radius:8px;padding:0 10px;background:#fff'>$<input id='spa-amt' inputmode='numeric' maxlength='5' value='"+esc(A.amount||"")+"' placeholder='100' style='border:0;font:16px Raleway,sans-serif;padding:10px 6px;width:80px;outline:none'></span><button class='btn btn-navy' id='spa-save'>"+(A.amount?"Update":"Request")+"</button><span class='hint' id='spa-msg'></span></div>"+(A.amount?"<p class='hint' style='margin-top:8px'>Requested: $"+esc(A.amount)+" per guest. Your event team confirms it with you.</p>":"")+"</div>")}
 
 /* Payments: from the booking, plus who covers rooms and incidentals */
-function fillPay(){var P=S.payments||[],B=X.billing||{},homes=[];(S.rooms||[]).forEach(function(r){if(homes.indexOf(r.Home)<0)homes.push(r.Home)});
+function fillPay(){if(!on("pay")&&!on("billing")){$("#paysec").hidden=true;return}var P=S.payments||[],B=X.billing||{},homes=[];(S.rooms||[]).forEach(function(r){if(homes.indexOf(r.Home)<0)homes.push(r.Home)});
   var bal=S.balance!=null?S.balance:null;
   var payRows=P.length?"<table class='tb stack'><thead><tr><th>Payment</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody>"+P.map(function(p){return "<tr><td data-l='Payment'>"+esc(p.label)+"</td><td data-l='Due'>"+esc(p.due?nice(p.due):"")+"</td><td data-l='Amount'>"+esc(p.amount||"")+"</td><td data-l='Status'>"+(/paid/i.test(p.status||"")?stc("ok","Paid"):stc("up",p.status||"Upcoming"))+"</td></tr>"}).join("")+"</tbody></table>":"<p class='hint'>Your payment schedule shows here from your booking. Your signed contract sets the amounts and dates.</p>";
   var opt=function(v,l){return "<label style='display:flex;gap:8px;align-items:flex-start;margin:8px 0'><input type='radio' name='bill' value='"+v+"'"+(B.choice===v?" checked":"")+"> <span>"+l+"</span></label>"};
@@ -1207,13 +1211,13 @@ function fillPay(){var P=S.payments||[],B=X.billing||{},homes=[];(S.rooms||[]).f
   sec("paysec","Payments","Your payment schedule","Straight from your booking. Due dates and what's been paid update on their own. Your signed contract sets the amounts and dates.",
    "<div class='grid g2'><div class='card'><div class='k'>Your balance</div><p style='margin-top:8px'>Your current balance and every payment you've made are in your Tripleseat guest portal, along with your contract and event documents.</p></div>"+
    "<div class='card'><h3>Make a payment</h3><p>Pay by credit card in your Tripleseat guest portal, or by check or wire transfer. <b>Card payments carry a 3% processing fee.</b> For check or wire details, contact your event team.</p>"+(/^https:\/\/portal\.tripleseat\.com\//.test(String(C.tripleseatUrl||""))?"<a class='btn btn-navy' target='_blank' rel='noopener' href='"+esc(C.tripleseatUrl)+"'>Pay by card in Tripleseat (3% fee)</a>":"")+"</div></div>"+
-   "<div class='card' style='margin-top:18px'>"+payRows+"</div>"+
-   "<div class='card' style='margin-top:18px'><h3>"+(TYPE==="family"?"Who pays for each home":"Rooms and incidentals")+"</h3>"+
+   (on("pay")?"<div class='card' style='margin-top:18px'>"+payRows+"</div>":"")+
+   (!on("billing")?"":"<div class='card' style='margin-top:18px'><h3>"+(TYPE==="family"?"Who pays for each home":"Rooms and incidentals")+"</h3>"+
    (TYPE==="family"?"<p class='hint'>One person can book every home, or family members can pay for their own. All payments still run through your booking.</p>":
      "<p class='hint'>Tell us who covers rooms and incidentals. We never ask for card numbers here; your event team sets up any card with you at least 2 weeks before arrival.</p>"+opt("each","Each guest covers their own")+opt("one","One card covers all rooms and incidentals")+opt("mix","A mix: we'll mark each home"))+
    (homes.length?"<table class='tb' id='bill-homes'"+(TYPE!=="family"&&B.choice!=="mix"?" hidden":"")+"><tbody>"+homes.map(homeRow).join("")+"</tbody></table>":"")+
    "<label class='l' style='margin-top:10px'>Notes<textarea id='bill-notes' maxlength='800'>"+esc(B.notes||"")+"</textarea></label>"+
-   "<div style='display:flex;gap:10px;align-items:center;margin-top:10px'><span class='hint' id='bill-msg' style='margin-right:auto'></span><button class='btn btn-navy' id='bill-save'>Save</button></div></div>")}
+   "<div style='display:flex;gap:10px;align-items:center;margin-top:10px'><span class='hint' id='bill-msg' style='margin-right:auto'></span><button class='btn btn-navy' id='bill-save'>Save</button></div></div>"))}
 
 /* Good to know: wedding "who does what" */
 function fillWhoDoes(){var s=$("#whodoes");if(TYPE!=="wedding"){s.hidden=true;return}s.hidden=false;
@@ -1222,7 +1226,7 @@ function fillWhoDoes(){var s=$("#whodoes");if(TYPE!=="wedding"){s.hidden=true;re
    "<div class='card' style='margin-top:18px'><h3>Things to know</h3><ul><li>Property use runs from 4:00 pm on arrival day to 10:00 am on departure day.</li><li>Amplified music ends at 10:00 pm; guests leave the event spaces by 11:00 pm.</li><li>Guests not staying on The Farm have access only during event times.</li><li>The Stable Spa and The Silo Cookhouse stay open to the public unless reserved.</li><li>Cars left overnight move by 9:00 am.</li><li>Collect all décor and personal items before you leave.</li></ul></div>")}
 
 /* Guests: wedding "who books each home" and family dog/crib per home live on the Rooms board */
-function fillRoomsType(){if(TYPE!=="wedding"&&TYPE!=="family")return;var H=X.homes||{};var board=$("#rooms-board");if(!board)return;
+function fillRoomsType(){if(!((TYPE==="wedding"&&on("homebook"))||(TYPE==="family"&&on("homeextras"))))return;var H=X.homes||{};var board=$("#rooms-board");if(!board)return;
   Array.prototype.forEach.call(board.querySelectorAll(".card.home"),function(card){var h=card.querySelector("h3").textContent,v=H[h]||{};var div=document.createElement("div");div.className="hopt";div.style.cssText="margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08);font-size:14px";
     div.innerHTML=TYPE==="wedding"?"<label class='l'>Who books this home<select data-hw='"+esc(h)+"'><option"+(v.book!=="guests"?" selected":"")+" value='couple'>On our booking</option><option value='guests'"+(v.book==="guests"?" selected":"")+">Guests book themselves</option></select></label>"+(v.book==="guests"?(v.confirmed?stc("ok","Guest reservation confirmed"):stc("due","Waiting for guest reservation")):""):
       "<label style='display:flex;gap:8px;align-items:center'><input type='checkbox' data-hdog='"+esc(h)+"'"+(v.dog?" checked":"")+"> Bringing a dog (one per home, approved with your booking)</label><label style='display:flex;gap:8px;align-items:center;margin-top:6px'><input type='checkbox' data-hcrib='"+esc(h)+"'"+(v.crib?" checked":"")+"> Crib or pack 'n play</label>";
@@ -1231,7 +1235,7 @@ function fillRoomsType(){if(TYPE!=="wedding"&&TYPE!=="family")return;var H=X.hom
 
 function renderType(){if(!applyType())return;X=S.extra||X||{};
   fillAboutType();fillChecklistType();fillWedTimeline();fillWellSpace();fillMeals();fillSetup();fillTeam();fillSpa();fillPay();fillWhoDoes();fillRoomsType();
-  if(TYPE==="wedding"){$("#addons").querySelector("h2").textContent="Easy extras for your weekend"}
+  $("#addons").hidden=!on("addons");if(TYPE==="wedding"){$("#addons").querySelector("h2").textContent="Easy extras for your weekend"}
   showTab(CUR_TAB)}
 
 /* One listener for the by-type controls */
