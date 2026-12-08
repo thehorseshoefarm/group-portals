@@ -162,6 +162,8 @@ ol.wpath li.past .dot{background:#b07a80}ol.wpath li.now .dot{background:#8d4b55
 .here{margin-left:8px;background:#8d4b55;color:#fff;border-radius:20px;padding:2px 8px;font-size:10.5px;letter-spacing:.08em}
 ol.wpath li.past h3{color:var(--ink-3)}
 @media (max-width:700px){table.tb.stack thead{display:none}table.tb.stack td{display:block;border:0;padding:4px 0}table.tb.stack td::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}table.tb.stack tr{display:block;border-top:1px solid rgba(0,0,0,.08);padding:8px 0}}
+
+body.staff .preview-bar{background:#283A91;color:#fff}
 </style>
 <style>
 .notice-bar{border-radius:8px;padding:14px 16px;font-size:14.5px;margin:0 0 18px}
@@ -1073,7 +1075,7 @@ function sec(id,eyebrow,h2,lead,body){var s=document.getElementById(id);if(!s){s
   s.hidden=false;s.innerHTML="<span class='eyebrow'>"+esc(eyebrow)+"</span><h2>"+esc(h2)+"</h2>"+(lead?"<p class='lead'>"+esc(lead)+"</p>":"")+body;return s}
 function saveX(action,data,msgEl){var m=typeof msgEl==="string"?$(msgEl):msgEl;if(m)m.textContent="Saving…";
   return api("POST",{key:C.key,action:action,by:who(),data:data}).then(function(d){if(!d||!d.ok)throw d;if(d.extra)X=d.extra;if(m)m.textContent="Saved. Your event team sees it now.";return d})
-  .catch(function(e){if(m)m.textContent=(e&&e.error==="bad_request")?"This part opens soon. Please email your event team for now.":(e&&e.error==="card_number")?"Please don't enter card numbers here. Your event team sets up any card with you.":(e&&/^file_/.test(e.error||""))?"That file can't be uploaded: use a PDF, Word, Excel or image file under 8 MB.":"That didn't save. Try again in a moment, or call (828) 393-3034, ext 4.";throw e})}
+  .catch(function(e){if(m)m.textContent=(e&&e.error==="staff_view")?"Staff view: read only.":(e&&e.error==="bad_request")?"This part opens soon. Please email your event team for now.":(e&&e.error==="card_number")?"Please don't enter card numbers here. Your event team sets up any card with you.":(e&&/^file_/.test(e.error||""))?"That file can't be uploaded: use a PDF, Word, Excel or image file under 8 MB.":"That didn't save. Try again in a moment, or call (828) 393-3034, ext 4.";throw e})}
 
 /* Tabs: swap the four-tab set for the one that fits the group */
 var TAB_NEEDS={meals:["meals"],setup:["setup"],team:["team"],addons:["spa","addons"],pay:["pay","billing"]};
@@ -1260,6 +1262,41 @@ document.addEventListener("click",function(e){var t=e.target;
 },true);
 document.addEventListener("change",function(e){var t=e.target;if(t.matches&&t.matches("input[type=file][data-up]"))sendUpload(t);
   if(t.name==="bill"){var h=$("#bill-homes");if(h)h.hidden=t.value!=="mix"}});
+
+/* ---------- Staff view (Dec 2026) ----------
+   The dashboard's "View portal" button opens this page with the group's details in the address's # part
+   (never sent to any server). The page then shows exactly what the organizer sees, read-only: nothing can be
+   saved from it. The # part is cleared from the address bar right away. */
+var STAFF=false;
+(function(){var h=location.hash||"";var m=h.match(/^#staff=([A-Za-z0-9_\-]+)$/);if(!m)return;
+  try{var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var cfg=JSON.parse(decodeURIComponent(escape(atob(b))));
+    if(!cfg||!cfg.key||!cfg.api)return;STAFF=true;C=cfg;history.replaceState(null,"",location.pathname+location.search);
+    document.body.classList.add("staff");var bar=$("#preview-bar");bar.textContent="Staff view: this is what the organizer sees. Read only; nothing you do here is saved.";bar.hidden=false;
+    $("#gate").hidden=true;start()}catch(e){}})();
+var _apiBase=api;api=function(method,body){if(STAFF&&method!=="GET")return Promise.resolve({ok:false,error:"staff_view"});return _apiBase(method,body)};
+
+/* ---------- Forgot your password? (Atlas, Dec 7) ----------
+   The web app emails a one-hour link to the organizer's email on file. Opening it shows "Choose a new password";
+   this browser locks the page with it and saves the locked page. The Farm never sees the password. */
+function lockBox(obj,pw){var enc=new TextEncoder();var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=250000;
+  var b64e=function(u){var s="";for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+  return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]).then(function(k){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt"])})
+  .then(function(key){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,enc.encode(JSON.stringify(obj)))}).then(function(buf){return {v:1,iter:iter,salt:b64e(salt),iv:b64e(iv),data:b64e(new Uint8Array(buf))}})}
+(function(){var form=$("#gate-form");if(!form||STAFF)return;var card=form.parentNode;
+  var fp=document.createElement("p");fp.style.cssText="margin:12px 0 0;font-size:13.5px";fp.innerHTML="<button type='button' class='linkbtn' id='gate-forgot'>Forgot your password?</button>";card.appendChild(fp);
+  $("#gate-forgot").addEventListener("click",function(){if(!GID)return;this.disabled=true;
+    fetch(PORTAL_API+"?portal="+encodeURIComponent(GID)+"&forgot=1",{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return null}).then(function(){
+      $("#gate-err").textContent="";fp.innerHTML="If we have an email for your group, a link to choose a new password is on its way. It works for one hour. No email? Call us at (828) 393-3034, ext 4."})});
+  var tok=params.get("reset");if(!tok)return;
+  form.hidden=true;fp.hidden=true;var rf=document.createElement("form");rf.id="reset-form";rf.style.cssText="display:grid;gap:10px;margin-top:6px";
+  rf.innerHTML="<b>Choose a new password</b><input id='rs-pw' type='password' autocomplete='new-password' placeholder='New password (10 or more characters)' aria-label='New password'><input id='rs-pw2' type='password' autocomplete='new-password' placeholder='Type it again' aria-label='Type the new password again'><button class='btn btn-navy' style='width:100%'>Save my new password</button>";
+  card.insertBefore(rf,$("#gate-err"));var CFG=null;
+  fetch(PORTAL_API+"?portal="+encodeURIComponent(GID)+"&reset="+encodeURIComponent(tok),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw d;CFG=d.cfg})
+  .catch(function(){rf.hidden=true;form.hidden=false;fp.hidden=false;$("#gate-err").textContent="That reset link has expired or was already used. Ask for a new one below."});
+  rf.addEventListener("submit",function(e){e.preventDefault();var a=$("#rs-pw").value,b=$("#rs-pw2").value;
+    if(a.length<10){$("#gate-err").textContent="Use at least 10 characters.";return}if(a!==b){$("#gate-err").textContent="The two passwords don't match.";return}if(!CFG)return;
+    $("#gate-err").textContent="Saving…";lockBox(CFG,a).then(function(box){return fetch(PORTAL_API,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"relock",portal:GID,token:tok,box:box})}).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)throw d;BOX=box;return unlock(a)})})
+    .then(function(){history.replaceState(null,"",location.pathname+"?g="+encodeURIComponent(GID))}).catch(function(){$("#gate-err").textContent="That didn't save. Ask for a new link, or call (828) 393-3034, ext 4."})})})();
 
 var _renderBase=render;render=function(){_renderBase();try{renderType()}catch(e){console.error(e)}};
 })();
